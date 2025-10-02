@@ -1,0 +1,1480 @@
+--- Page 1 ---
+OTI-IoT:A Blockchain-based Operational Threat
+Intelligence Frameworkfor Multi-vector DDoS Attacks
+ASWANI AGURU ,Department of CSE,National Instituteof Technology Warangal, Warangal, India
+SURESH ERUKALA ,Department of CSE,National Instituteof Technology Warangal, Warangal, India
+The Internet of Things (IoT) refers to a complex network comprising interconnected devices that transmit
+their dataviatheInternet.Duetotheiropen environment,limitedcomputation power,andabsence of built-
+in security, IoT environments are susceptible to various cyberattacks. Denial of service (DDoS) attacks are
+amongthemostdestructivetypesofthreats.TheMulti-vectorDDoSattackisacontemporaryandformidable
+formofDDoSwhereintheattackeremploysacollectionofcompromisedIoTdevicesaszombiestoinitiatenu-
+merousDDoSattacksagainstatargetserver.ABlockchain-basedOperationalThreatIntelligenceframework,
+OTI-IoT, is proposed in this article to counter multi-vector DDoS attacks in IoT networks. A “Prevent-then-
+Detect” methodology was utilized to deploy the OTI-IoT framework in two distinct stages. During Phase 1,
+the consortium Blockchain network validators employ the IPS module, composed of a smart contract for at-
+tackpreventionandaccesscontrol,andProofofVotingconsensus,tothwartattacks.Validatorsareoutfitted
+with deep learning-based IDS instances to detect multi-vector DDoS attacks during Phase 2. Alert messages
+aregeneratedbytheIDSmodule’salertgenerationandpropagationsmartcontractinresponsetoidentifying
+malicious IoT sources. The feedback loop from the IDS module to the IPS module prevents incoming traffic
+from malicious sources. The proposed OTI framework capabilities are realized as an outcome of combining
+andstoringtheoutcomesoftheIDSandIPSmodulesontheconsortiumBlockchain.Eachvalidatormaintains
+asharedledgercontaininginformationregardingthreatsourcestoensurerobustsecurity,transparency,and
+integrity.TheoperationalexecutionofOTI-IoToccursonanindividualEthereumBlockchain.Theempirical
+findingsindicatethatourproposedframeworkismostsuitableforreal-timeapplicationsduetoitsabilityto
+lower attackdetection time, decreased block validation time,andhigher attackprevention rate.
+CCSConcepts:• Securityandprivacy →Intrusiondetectionsystems ;Denial-of-serviceattacks ;Mo-
+bile and wirelesssecurity;
+AdditionalKeyWordsandPhrases:Internetofthings(IoT),multi-vectorDDoS,consortiumblockchain,proof
+of voting (PoV)consensus,operational threat intelligence, deep learning, interplanetaryfilesystem
+ACM Reference Format:
+AswaniAguruandSureshErukala.2024.OTI-IoT:ABlockchain-basedOperationalThreatIntelligenceFrame-
+work for Multi-vector DDoS Attacks. ACM Trans. Internet Technol. 24, 3, Article 15 (July 2024), 31 pages.
+https://doi.org/10.1145/3664287
+Authors’ Contact Information: Aswani Aguru, Departmentof CSE, National Institute of Technology Warangal,Warangal,
+Telangana,India;e-mail:aa720086@student.nitw.ac.in;Suresh Erukala, Departmentof CSE, NationalInstituteof Technol-
+ogy Warangal,Warangal,Telangana,India;e-mail:esbabu@nitw.ac.in.
+PublicationrightslicensedtoACM.ACMacknowledgesthatthiscontributionwasauthoredorco-authoredbyanemployee,
+contractor or affiliate of a national government. As such, the Government retains a nonexclusive, royalty-free right to
+publish or reproduce this article, or to allow others to do so, for Government purposes only. Request permissions from
+owner/author(s).
+© 2024Copyrightheld bytheowner/author(s). Publicationrights licensed toACM.
+ACM 1533-5399/2024/07-ART15
+https://doi.org/10.1145/3664287
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+
+--- Page 2 ---
+15:2 A. Aguru andS. Erukala
+1 INTRODUCTION
+TheInternet of Things (IoT) is one of thekey enablersfor Industry4.0in delivering influential
+applications and services for end users, business processes, and government organizations
+worldwide. In addition to the advantageous use cases of IoT, a set of issues also arise in real-
+time deployments, such as connectivity, heterogeneity, scalability, interoperability, privacy,
+and security [ 1]. However, realizing a secured IoT ecosystem is the most challenging task as
+many cyber-attacks, including “Man-in-the-Middle (MITM) ,” “Denial of Service (DoS) ,
+“Ransomware Attack ,” and “Distributed DoS (DDoS) ,” are frequently encountered. Recent sta-
+tisticsfromcybersecurityrevealthatDDoSattackswerethemostfrequentanddexterousattacks
+during and after the COVID-19 pandemic [ 2]. Multi-vector DDoS attacks are intensified versions
+of DDoS attacks where multiple attack vectors join and leave the victim server simultaneously.
+According to 2023 Q1 statistics, there is a 417% increase in the launching of Multi-vector DDoS
+attacks [3]. Several security mechanisms focus on DDoS defense, whereas limited research is
+dedicated to multi-vector DDoS attacks. The prevention and detection of such complex attacks
+are very challenging in IoT networks because finding the attack sources and blocking malicious
+IoTdevicesfromaccessingtheresourcesis strenuous.
+Threat Intelligence (TI) finds evidence-based attack information, including sources, charac-
+teristics, and possible cyber-attack strategies. This information is analyzed for designing attack
+detection, mitigation, and prevention schemes. So, the TI frameworks are best suited for prevent-
+ing and detecting complex Multi-vector DDoS attacks in IoT networks. Operational Threat
+Intelligence (OTI) is actionable attack intelligence that includes the origin and complexity of
+incoming attack vectors for accurate prevention of further attack traffic [ 4]. In particular, OTI
+frameworksprovidethemostsuitableconstructivedefensestrategyagainstcomplexMulti-vector
+DDoS attacks in IoT networks. Integration of Blockchain technology and IoT results in optimal
+OTI solutions by avoiding single point of failures and achieves data transparency, quick accessi-
+bility of IoT devices, secured data transmission, increased trust, and a tamper-proof distributed
+ledger[5].
+SeveralresearchershaveproposedBlockchain-based CyberThreatIntelligence(CTI) frame-
+worksforDDoSdefense.Asmartcontract-enabledCTIframeworkispresentedbyGongetal.[ 6]
+forproactivedetectionandeliminationofSybilattacksbythreatalertbroadcasting.However,this
+frameworkdetectsonlyknownattacks,whileunknownattacksarebypassed.Inaddition,thesig-
+nificant factors of the cyber security framework, such as reliability, scalability, and sustainability,
+are not discussed in this work. Cha et al. [ 7] have proposed a Blockchain-based CTI architecture
+forachievingreliability,privacy,scalability,andsustainabilityincyber-physicalsystems.Sustain-
+ability is achieved by the aggregation of IP and network artifact information. However, isolated
+CTI architectures are inefficient at providing robust, fault-tolerant security frameworks. So, real-
+izing the CTI using Blockchain technology is the optimal method for defending against complex
+attacksin IoTnetworks.
+The Blockchain-enabled CTI mechanisms presented in the literature are based on consortium
+Blockchain networks and smart contracts. A collaborative attack detection framework, called
+DefenseChain , is presented by Purohit et al. [ 8] using Blockchain-based reward-and-penalty
+calculations.AdecentralizedCTIdata-sharingschemeispresentedbyMendezMenaetal.[ 9]for
+blacklistingmalicioustrafficusingsmartcontracts.Afteracomprehensiveanalysisoftheexisting
+Blockchain-based DDoS defense mechanisms, the consortium Blockchain network is perceived
+to realize the compelling OTI features. However, these effective mechanisms for consortium
+Blockchain-based DDoS defense possess several limitations, which have motivated us to carry
+outresearchon ThreatIntelligence frameworks.
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 3 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:3
+The significant limitations that we have identified are: (1) limited work is carried out on
+Multi-vector DDoS attacks; (2) when the IPS/ IDS is deployed into complex IoT environments,
+they suffer from synchronization overhead among multiple hosts [ 10]. No considerable research
+has been carried out to handle this issue regarding the integration of IDS and IPS frameworks;
+(3) single point of failure of centralized attack defence mechanisms; (4) excessive overhead of
+Blockchain-based CTI frameworks; (5) difficulty in classifying the vast amount of unstructured
+IoTtrafficintomaliciousorlegitimate;and(6)lackofTIframeworksforidentifyingthesourceof
+Multi-vectorDDoSattacksinIoTnetworks.
+The research gaps in the existing literature have motivated us to define the following coun-
+termeasures: (1) Designing a CTI framework for Multi-vector DDoS attacks in IoT networks.
+AccordingtotheworkspresentedbyPurohitetal.[ 8]andMendezMenaetal.[ 9],theconsortium
+Blockchain is most appropriate for CTI frameworks as it ensures both transaction privacy and
+decentralizationofprivateandpublicBlockchains,respectively[ 11];(2)Integratingtheresultsof
+IPS and IDS schemes while achieving both collaborative and distributed characteristics. Initially,
+theattackpreventionisperformedbythesmartcontract-enabledconsortiumBlockchainnetwork
+as distributed IPS. Later, attack detection is carried out by collaborative IDS instances if any
+authenticated device gets compromised. Finally, the CTI with the amalgamation of IPS and IDS
+results in a secured IoT environment; (3) Blockchain technology solves the single point of failure
+caused by centralized attack defense solutions; (4) Storing the enormous amount of IoT data on a
+Blockchain ledger is very inefficient, which ends up with higher storage overhead and increased
+latency [12]. This issue can be resolved using an InterPlanetary File System (IPFS) ,w h i c h
+providesoff-chainstoragewithenhancedavailabilityandintegrityofstoreddata.Inaddition,the
+overheadofBlockchain-basedsecurityframeworkscanbediminishedbyemployingalightweight
+consensus algorithm; (5) Based on IoT data classification, the IDS detects multiple attack vectors
+in the IoT traffic. Employing Deep learning techniques in designing the IDS instances is the
+optimalchoice,asthevastamount of unstructureddata canbe usedfor trainingandtestingwith
+implicitfeatureextraction;(6)Designingan OperationalThreatIntelligence(OTI) framework
+using the amalgamation of IPS and IDS mechanisms to recognize the origin and complexity
+of incoming attack vectors for accurate prevention of further attack traffic and actionable
+attack intelligence [ 5]. We ensure that our proposed framework incorporates each of these five
+countermeasures.
+In this work, we have proposed a Blockchain-based OTI framework, OTI-IoT, for Multi-vector
+DDoSattacksinIoTnetworks.Anovel“Prevent-then-Detect”paradigmisemployedindesigning
+theOTI-IoTwithtwophases.DuringPhase1,Multi-vectorDDoSattacksarepreventedbytheIPS
+moduleusingasmartcontract-enabledconsortiumBlockchainnetworkwithanattackprevention
+andaccesscontrolsmartcontract.DuringPhase2,theMulti-vectorDDoSattacksaredetectedby
+a Deep learning-based IDS module with collaborative IDS instances and an alert generation and
+propagation smart contract. The lightweight IDS instances are designed using Gated Recurrent
+Units(GRU) andLongShort-TermMemory(LSTM) .AstheIDSinstancesareinstalledoneach
+validatoroftheconsortiumBlockchainsystem,theamalgamation ofIPSandIDSmodulesresults
+in an effective OTI framework. The IoT traffic is accumulated on IPFS, and the IDS instances are
+trained and tested using dynamic (preprocessed real-time data from IPFS) and static (03-11 of the
+CICDDoS2019 dataset) data for optimal performance metrics. A lightweight consensus algorithm
+calledProofofVoting(PoV) [13]isusedinOTI-IoTtoensurethefasterandeffortlessgeneration
+of valid blocks. The advantages of a personal Ethereum Blockchain have motivated us to imple-
+ment theOTI-IoTusingGanache.TheexperimentalresultsofOTI-IoTonourpersonalEthereum
+Blockchain show its efficiency in terms of lower detection time, minimized block validation time,
+and a higherattackpreventionratethantheexistingTIframeworks.
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+--- Page 4 ---
+15:4 A. Aguru andS. Erukala
+1.1 Significant Contributions
+Insummary,thesignificantcontributionsof thiswork areasfollows:
+(1) We invent a novel “Prevent-then-Detect” paradigm by amalgamating the IPS and IDS
+schemes to achieve Operational Threat Intelligence for Multi-vector DDoS attacks in IoT
+networks.
+(2) We design the IPS module using a smart contract-enabled consortium Blockchain network
+andtheIDSmoduleusingGRUandLSTM-basedDeeplearningmodels.Theinstancesofthe
+IDSmodule areinstalled oneachvalidatorof theconsortiumBlockchainnetwork.
+(3) We train and test the IDS instances with static (the 03-11 dataset of CICDDoS2019) and
+dynamic IoT data (stored on IPFS) to achieve optimal performance metrics in Multi-vector
+DDoSdetection.
+(4) We deploy the alert generation and propagation smart contract and the attack prevention
+andaccesscontrolsmartcontractonpersonalEthereumBlockchain.Wetestthedeployment
+of smartcontractson theMochatestingframework and ChaiAssertionLibrary.
+(5) We implemented the proposed OTI-IoT on personal Ethereum and compared it with state-
+of-the-arttechniquestoproveitsefficiencyandeffectivenessinlowerattackdetectiontime,
+minimized blockvalidation time,and higherattackpreventionrate.
+Thesubsequentorganizationofthisarticleisasfollows:Section 2presentstherelatedworkon
+Blockchain-basedIPSsystemsandDeeplearning-basedIDSsystems.Section 3presentstheprelim-
+inariesoftheproposedframework.Section 4explainsourproposedOTI-IoTframework.Section 5
+presents the performance analysis of the proposed scheme and the comparison with state-of-the-
+artschemes.Section 6includesthediscussions,and wefinally concludeour articleinSection 7.
+2 RELATEDWORKS
+ThissectionpresentstherecentresearchonBlockchain-basedDDoSpreventionanddeeplearning-
+basedDDoS detection.
+2.1 Blockchain-Based DDoS Prevention
+Several approaches have been proposed for DDoS prevention in IoT environments. The effec-
+tiveness of any framework is measured by testing it against an existing botnet. In this regard,
+Al-Begain et al. [ 14] have developed a DDoS detection and prevention framework in two phases.
+First, they launched the attack by downloading malicious code on an IoT device that floods the
+requesttoaserver.Second,adetectionmechanismidentifiesandpreventsmalicioustrafficbased
+on the threshold of several packets on a destination IP address. However, the application of
+IoT-DDoS attacks requires higher detection costs. To overcome this, Bhardwaj et al. [ 15]h a v e
+employedShadowNet-enablededgecomputingtechniquestogatherinformationaboutthetraffic
+and trigger the nearby detection service for faster detection. Even though these isolated DDoS
+detection frameworks exhibit better performance, collaborative or distributed detection and
+prevention systems will work effectively on large-scale IoT networks. Integrating TI principles
+and blockchain technology can effectively prevent complex Multi-vector DDoS attacks in IoT
+environments with integrity, transparency, and privacy. In addition to the faster detection
+strategies, robust security must be employed through cryptographic functions and blockchain
+technology for authenticating the actors. To achieve this, He et al. [ 16] have developed an IoT
+DDoSpreventionframework basedon theobfuscationof IP addressesby encryptingthem.
+Anauthenticate-then-communicatedefensestrategyisemployed,wheretheauthenticationin-
+formation is stored on the blockchain. Apart from the destination IP address obfuscation, the
+source IP addresses of the malicious IoT devices are blocked and stored on the blockchain along
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 5 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:5
+with the authentication information. This decentralized system is proposed by Fawaz Ibrahim
+et al. [17], which prevents further DDoS attacks in IoT environments. In the same way, a simple
+Blockchain-based DDoS prevention framework called “ BcIoT” is designed by Jamader et al. [ 18].
+The smart contract prevents malicious traffic using processingand filtering techniques.However,
+theauthorshaven’tpresentedin-depthdetailsoftheblockchainimplementation.Theabovework
+isbasedonfilteringincomingtrafficforDDoSdetectionandprevention.However,Akilandeswari
+et al. [19] have proposed a DDoS prevention system by employing a threshold on the number
+of transactions using Least Mean Square. The prevention of upcoming DDoS attacks safeguards
+the IoT ecosystem. Suppose the OTI is achieved by integrating the collaborative and distributed
+features of IDS models with the Blockchain-based prevention system. In that case, the complex
+Multi-vectorDDoSattackscanbepreventedeffortlessly.
+2.2 Deep Learning-Based DDoS Detection
+The detection results from multiple IDS models are combined for effective detection in cIDS
+frameworks ([ 25–27] and [21] ) .S h e n d ee ta l .[ 27] have proposed a collaborative ensemble
+Blockchain model for intrusion detection in IoT networks. Ensemble modeling is applied by
+combining multiple machine learning models as IDS systems whose detection results are stored
+on the Blockchain. The work by Spathoulas et al. [ 25] indicates that the agents installed on
+IoT networks exchange traffic information or path messages using smart contracts, which can
+collaboratively detect the DDoS attack. Han et al [ 21] presented a scheme that collaboratively
+detects DDoS attacks using smart contracts and a fuzzy neural network. The implementation of
+theBlockchainenablesabnormaltrafficdatatobestoredinpublicwhilemaintaininguserprivacy.
+ThethreatdetectionresultsaredistributedacrossthenetworkandaredetectedbyasetofdIDS
+frameworks ([ 20,23,24] and [22]). Kumar et al. [ 24] have designed a DDoS detection framework
+in Blockchain-enabled IoT networks using dIDS. The transactions on the Blockchain are created
+based on the detection results of XGBoost. However, the detection and mitigation of attacks are
+insufficient for safeguarding the network, and further prevention measures are needed for IoT
+networks. Liu et al. [ 20] have presented a mechanism for DDoS detection in Blockchain-enabled
+smart transportationsystems usinga hybriddeep learning model. The signed and verified blocks
+in this model ensure the integrity of the transactions regarding transport maintenance data. The
+resultsshowthatthisschemecoversawiderangeofsecurityproperties.Daietal.[ 23]proposeda
+DDoSdetectionschemefortheBlockchainnetworklayerusingacross-multi-layerconvolutional
+neural network model based on L2regularization. The framework performed both binary and
+multi-labelclassificationofreal-timeBlockchainattackdataintegratedwiththeCSE-CICIDS2018
+on theAWSdataset.
+Jia[22]hasproposedahybridensemblelearningmodelasavirtualrealityanti-DDoSdetection
+chainbyintegratingCART,ID3,RandomForest,andAdaBoostclassifiers.Theimplementationof
+artificial chains can be extended to the actual Blockchain. Most of the existing DDoS detection
+mechanisms are based on Machine Learning, Deep Learning, Blockchain technology, smart con-
+tracts, rule-based logic, and analysis of packet characteristics. Deep Learning-based IDS schemes
+aresuitableforachievingTIasthevastamountofIoTdatacanbehandledeffortlesslywithimplicit
+featureextraction.
+AsystematiccomparisonofOTI-IoTwithstate-of-the-artworksispresentedinTable 1interms
+of eight key factors. The acronyms are elaborated as OTI-IoT - Proposed Blockchain-based OTI
+Framework;TY-TypeofDefense;I-IsolatedIDS;C-CollaborativeIDS;D-DistributedIDS;AN
+- Anonymity; PR - Privacy; SE - Security; SL - scalability; NR - Non-Repudiation; OC - Off-Chain;
+MV-Multi-vectorAttackHandling;LW-Lightweightproperty.Itcanbenoticedthattheproposed
+framework,OTI-IoT, meetsalltheoptimalrequirementsagainstthefactorsintheexistingwork.
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+--- Page 6 ---
+15:6 A. Aguru andS. Erukala
+Table 1. Comparisonof RelatedWorks on Blockchain-BasedDDoS Prevention andThreat Intelligence
+Ref.Mechanism Responsibility TYDataset Simulation/
+Test bedAN PR SE SL NR OC MV LW Application
+Domain
+[14]Statisticalanalysis
+oftraffic data based
+onathresholdDDoSdetection
+and preventionILiveattack
+dataTestbed of
+Raspberry Pi
+andC&C
+server✗✗ ✓ ✗✗✗✗✓ Smart Home
+[15]ShadowNet-
+enabled fast-path
+edge functions
+whichalerts
+detectionsystemsIoT-DDoS
+defenseINot
+MentionedGENI
+platform✗✗ ✓ ✗✗✗✗✓ IoTnetworks
+[16]Blockchain-based
+authenticationand
+encryptionofIP
+addressesDDoS
+preventionDLiveattack
+dataEthereum ✗✓ ✓ ✗✗✗ ✗ ✓ IoTnetworks
+[17]Blockchain-based
+IP address
+blacklistingDDoS
+preventionDNot
+MentionedEthereum ✗✓ ✓ ✓ ✓✗ ✗ ✓ IoTnetworks
+[18]Hash-based
+encryptionin
+traffic filtering
+smart contractDDoS
+preventionDNot
+MentionedNot
+Mentioned✗✓ ✓ ✗✗✗ ✗ ✓ IoTnetworks
+[19]Least Mean Square
+based data
+validationand
+memory pool
+managementDDoS
+preventionDNot
+MentionedEthereum ✗✗ ✓ ✗✗✗✗ ✗ Bitcoin
+platform
+[20]Blockchainand
+Deep learning
+modules using AE
+and MLPDDoSdetection DBoT-IoT,
+CICD-
+DoS2019Keras,
+Hyperledger
+Fabric✗✗ ✓ ✗✗✗✗ ✗ Smart
+Transport
+Systems
+[21]FuzzyNeural
+Networkand smart
+contractbased
+BlockchainDDoSdetection CCICDDoS
+2019Hyperledger
+Fabric✗✓ ✓ ✗✗✗ ✗ ✗ Generic
+Networks
+[22]Ensemblemodel
+withAdaBoost,
+RandomForestDDoSdetection DKDD Cup
+99Clusteron
+Hadoop
+Platform✓✗ ✓ ✗✗✗ ✗ ✓ Blockchain,
+P2P
+Networks
+[23]Deep learning
+based Cross
+MultilayerCNNDDoSdetection DCSE-
+CICIDS2018Hyperledger
+Fabric,
+Ethereum✗✗ ✓ ✗✗✗✗ ✗ Blockchain
+Network
+Layer
+[24]IDS withRandom
+Forest,XGBoostDDoSdetection DBoT-IoT
+datasetPython ✗✓ ✓ ✗✗✗ ✗ ✗ Blockchain-
+enabled IoT
+networks
+[25]Blockchain-based
+smart contractfor
+information
+exchangeamong
+installed agentsDDoSdetection CGenerated
+Path-
+messagesNetwork
+simulations
+ofIoT
+devices✗✓ ✓ ✓✗✗ ✗ ✓ IoTNetworks
+OTI-IoT Deep learning
+based IDSand
+consortium
+Blockchainbased
+IPSMulti-vector
+DDoSdetection
+&preventionD, CCICDDoS
+2019 and
+real-time
+IoTdataEthereum ✓✓ ✓ ✓✓✓✓ ✓ IoTnetworks
+3 PRELIMINARIES
+Thissectionpresentsthepreliminariesof theproposedframework.
+3.1 ConsortiumBlockchain Network
+InaconsortiumBlockchainorafederatedBlockchainnetwork,multiplepredefinedvalidatorshave
+access to and authority over the Blockchain network [ 28]. The consortium Blockchain possesses
+the intermediate characteristics of both public Blockchain, which offers low trust, and private
+Blockchain, which offers high trust [ 29]. These are permissioned, semi-decentralized, multiparty
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 7 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:7
+consensus-enabled,andresistanttothemostdevastatingattacks,includingDDoS,MitM,andSQL
+injection.Themajoradvantages of consortiumBlockchainarelistedas follows:
+—Authenticated and verified Blockchain validators reduce the risk of data threats and DDoS
+attacks.
+—The consortium Blockchain network is controlled by a set of known and authenticated val-
+idators,resultingin quickinformationaccess,high-end securityand trust[ 30].
+—Consensus is reached earlier with speedy operations and improved scalability. The voting-
+based consensus protocols are suitable for consortium Blockchains, which are energy
+efficient.
+—Duetothelimitednumberofparticipantsorvalidators,theissuesofmutualconsensusand
+synchronizationaresolved.
+3.2 Smart Contracts
+Smartcontractsareimmutable,self-verifying,andself-executingprogramsstoredontheEthereum
+Blockchain.TheBlockchainnetworknodes willinteractif they agreeto the rulesspecifiedin the
+contracts. The smart contracts are compiled into EVM byte code and deployed to the Ethereum
+Blockchainforexecution.
+3.3 CICDDoS2019Dataset
+TheCICDDoS2019 dataset consists of “50,063,112 instances, including 56,863 of benign, and
+50,006,249DDoSattacksinstances”[ 31].Thedatasetcontainsbenignand12typesofDDoSattacks
+inPCAPformat.Thecaptureddataisanalyzedandlabeledusing“CICFlowMeter-V3”.Inaddition
+toPCAPfiles,thedatasetisavailableintwo.csvzipfiles,namely“01-12Datasetthatwascaptured
+on 2019-09-13 at 23:34” and “03-11 Dataset that was captured on 2019-12-03 at 12:35”. We have
+used the 03-11 dataset of CICDDoS2019 for training, validating, and testing the proposed Deep
+learning-based models, and the classification is performed based on six output labels: BENIGN,
+Portmap,MSSQL,NetBIOS,Syn, andUDP.
+3.4 InterPlanetary File System
+Storing massive amounts of data or files on the Blockchain is costly and ineffective. The In-
+terPlanetary File System (IPFS) is a decentralized storage system that uses content-based
+addressing for storing and accessing files, applications, and data to achieve higher efficiency and
+lower latency. The verified hash of the data element is used for tracking the file storage with
+in-built security in IPFS. The hash of each data entry is stored in the Blockchain ledger, which
+can then refer to the actual data in IPFS as off-chain data. If any data is uploaded on the IPFS, the
+corresponding Content Identifier (CID) [32], generated based on the hash of the data content,
+is created. IPFS uses the SHA-256 algorithm by default to generate the CID. The significant
+advantages of IPFS are trust establishment [ 33], higher availability, and increased throughput.
+IPFS and a Blockchain network can be integrated using a smart contract to store the CID of data
+content.
+4 PROPOSED ARCHITECTURE OF OTI-IOT
+This section proposes a Blockchain-based Operational Threat Intelligence framework for Multi-
+vector DDoS attacks in IoT networks using the “Prevent-then-Detect” paradigm. The following
+subsections describe the system model, threat model, research assumptions, and methodology of
+OTI-IoT.
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+--- Page 8 ---
+15:8 A. Aguru andS. Erukala
+Fig. 1. ProposedOTI-IoTframework.
+4.1 System Model
+Inthissection,wehaveproposedanOTI-IoTframeworkforpreventingMulti-vectorDDoSattacks
+inIoTnetworks.
+Our proposed framework (as shown in Figure 1) consists of three layers: an IoT Sensing Layer
+with registered IoT devices (Layer 1), a Communication Layer (Layer 2), and a Fog-enabled
+Blockchain Management Layer (Layer 3). Layer 1includes IoT devices such as sensors, RFID tags,
+andothersmartdevices.Thesearethe EdgeDevices( ED)withlowcomputationalpower. Layer2
+comprisesnetworktechnologies(Zigbee,Wi-Fi,LoRa,NFC,BLE,Z-Wave)andIoTgateways. Layer
+3consists of high-powered network devices with efficient computationaland storage capabilities.
+Thesearethe Fog Devices( FD)suchasfog servers.
+The set of all IoT devices in Layer 1are denoted as ED={ed1,ed2,...,edn}.T h es e to fa l l
+high-powereddevicesof Layer3isdenotedas FD={fd1,fd2,...,fdm}.OutofmFDs,wehave
+considered the m/primenumber of FDs as full nodes, which can act as validators of the consortium
+Blockchain network. Each validator runs an instance of IDS. So m/primeinstances of IDS get installed
+onm/primenumber of validators, which are denoted as IDS={ids1,ids2,...,idsm/prime}. Multiple IDS
+instancesaredistributedacrosstheconsortiumBlockchainnetworkandoperatecollaborativelyto
+achieve a higher attack detection rate. As EDs are lightweight and resource-constrained devices,
+the robust security mechanisms are not embedded. So the EDsa r ev u l n e r a b l et ob e c o m i n ga
+botnet for launching Multi-vector DDoS attacks on victim devices, FDv. The botnet is controlled
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 9 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:9
+Table 2. Roles of Blockchain validators in OTI-IoT
+Rolesof validators Nodes Responsibilities
+Commissioner-OTI( C)NcAs e to fFDsplay theroleof Commissioner-OTI,which has theright
+tovotetheButler-OTIs.Ifatleast51%ofCommissioner-OTIsvotefor
+the block, itis treatedas validated and added totheBlockchain.
+Butler-OTIsare elected fromtheset of Butler-OTIcandidates based
+on thevotes of Commissioner-OTIs.
+Butler-OTI( B) NbAs e to fFDscan formButler-OTIscapable of producing blocks.
+Butler-OTI gathers thealert messages produced byIDSmodels from
+the networkandpacks themintoablock withits signature.The
+validator FDsplays theroles of Commissioner-OTIand Butler-OTIat
+the sametime.
+Butler-OTIcandidates ( BC)NbcButler-OTI candidates areaset of FDs,fromwhich theButler-OTI
+entities are elected. TheCommissioner-OTIselects theButler-OTIs
+fromButler-OTI candidates
+Ordinary-OTInodes ( O)NoAll theEDsplaythe roleof Ordinary-OTI users.Thesearenot part of
+the Blockchain, anda subsetof EDsareusedas zombies for
+launching Multi-vector DDoS attacks.
+by an attacker device, EDa, which organizes Multi-vector DDoS attacks on FDv. A subset of EDs
+controlledby EDaiscalledBotnet,whichdenotesasetof malicious IoTdevices.
+Fog nodes ( FD) range from lightweight nodes to full nodes [ 34]. A set of full nodes acts as
+validators and maintains the consortium Blockchain network. The lightweight nodes of the fog
+layer and nodes of Layer 1(edge IoT devices) act as Ordinary-OTI nodes ( O). Few of the FDsc a n
+playeitherofthethreeroles,viz.,Commissioner-OTI( C),Butler-OTI( B),orButler-OTIcandidate
+(BC).TheseFDsarethevalidatorsofconsortiumBlockchainnetworks,whoseresponsibilitiesare
+describedinTable 2.
+4.2 Threat Model
+Accordingtothesystemmodel,theIoTdevicescommunicatewiththefogservers,whichactasthe
+validatorsoftheconsortiumBlockchainnetwork.WeleveragedPoVconsensusinOTI-IoTasitis
+lightweight, faster, and efficient consensus algorithm that is exclusively designed for consortium
+Blockchain networks [ 13]. We consider a Multi-vector DDoS attack scenario in which a botnet
+of compromised IoT devices depletes the resources or bandwidth of a fog server using multiple
+DDoS attack vectors, as shown in the Figure 2. The following subsections describe the steps of
+threatmodeling.
+4.2.1 SelectionofAdversaryBasedonAttack’sScope. ThecapabilityofHonest-but-Curious
+(HBC) Adversary is that it acts as honest node but learns the communication in Blockchain net-
+work.AsperthesecurityassumptionsofPoVconsensus,“anadversarymaylearnthetransactions
+but cannot forge the signatures.” Butler-OTI nodes are the core consortium nodes that act
+as Blockchainvalidators. Thesignatureschemeis presentedasfollows:
+(1)KeyGen:ThisalgorithmgenerateskeypairofprivatekeyandpublickeyforeachButler-OTI
+node,(sk,pk).
+(2)Siдn(sk,transaction )→σ:Butler-OTI nodesigns the transaction withitsprivatekey, sk.
+(3)SiдAдд(PK,transactions ,Σ)→ σaддreдate:The leading Butler-OTI node takes
+PK=(pk1,...,pkn),transactions =(transaction 1,...,transaction n),a n d Σ=(σ1,...,σn),
+the vectors of public keys, transactions, and signatures of other Butler-OTI nodes respec-
+tively. The leading Butler-OTI node packs the valid transactions into ablockand generates
+an aggregate signature, σaддreдate.
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+--- Page 10 ---
+15:10 A. Aguru andS. Erukala
+Fig. 2. Attack modelingof 5-vector DDoS attack.
+(4)Verify(PK,block,σaддreдate): The Butler-OTI nodes or the Blockchain validators verifies
+thattransaction iissigned with ski,fori={1,...,n}.
+However,ifoneoftheButler-OTInodesismodelledasanadversary,itmaycompromiseonlythe
+verificationalgorithmofsignaturescheme,butthesignaturescannotbeforged.Duringthistenure
+of PoV, adversarial Butler-OTI node can stop the transmission of alert messages. The adversary
+can act as honest, learns the alert messages, but cannot forge the signatures. So, we modelled the
+Butler-OTInodesortheBlockchainvalidatorsasHBCadversaries.Inthenexttenure,theelection
+decidesthepoolof Butler-OTInodes.
+4.2.2 Identification Strategies of Multi-Vector DDoS Attacks. The attacker can spoof the
+identities of IoT devices and inject malicious code. Due to this, a set of devices gets infected
+(bj∈B⊂ED) and transmits bulk requests to the fog server ( FD), which depletes its bandwidth
+(βtotal) and resources ( γtotal). This scenario launches multiple points of entry for DDoS attack
+vectors, i.e., Multi-vector DDoS attacks. Figure 2represents a scenario of a Multi-vector DDoS
+attackinwhichasetofIoTdevicesoredgedevices( ED)getinfectedandbecomeabotnet( bi∈B).
+ThebotnetlaunchesmultipleDDoSattackvectorsonatargetvictimserver fdi,adeviceinthefog
+layer(FD).Theresourcesandbandwidthofthevictimserverareexhaustedwiththeamplifiedand
+flooded requests from B. Whenever a legitimate user requests fdi, it can not process the request
+due to exhaustion. As a result, the Bprevents the services for the legitimate user in the presence
+of a DDoS/ Multi-vector DDoS attack. The Blockchain validators generate the alert messages,
+which will be propagated to the other validators. The alert messages prevent access for botnets.
+Theproposedframework mustoperateif severalvalidatorsaremodeled asHBC adversaries.
+4.2.3 Countermeasures by the Proposed Framework. The proposed OTI-IoT framework is de-
+signed to achieve Operational Threat Intelligence against Multi-vector DDoS attacks. The two
+smartcontractsofOTI-IoTfacilitateandwithstandtheMulti-vectorDDoSattacksinIoTnetworks.
+TheAttackPrevention&AccessControlsmartcontractconcealsthelinkabilityofadversariesby
+matchingtheIPaddressesofIoTdevicesandBlockchainvalidators.Basedontheinformationitem
+ofaregistrationrequestoraccessrequestfromanIoTdevice,theadversarycannotdistinguishany
+otherinformationitem.TheAlertMessageGeneration&Propagationsmartcontractconcealsthe
+detectabilityof adversariesby signingthealertmessages.
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 11 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:11
+4.3 Research Assumptions
+(1) EachEDis authenticated and registered on the consortium Blockchain. EDs communicate
+withFDs toseekservices,computation,and storage.
+(2) Thenumber of EDsis significantlymore thanthenumberof FDs,i.e.,n>>m.
+(3) TheFDs whicharenot in Layer3, arenotequippedwith IDSinstances,i.e., m≥m/prime.
+(4) EachFDofLayer3istrusted.Among mFDs,m/primenumberof FDsareassignedasthevalidators
+oftheconsortiumBlockchainnetwork.
+(5) Each botnet is an Edge Device. ∀bj∈Botnet b j∈ED, the botnets on all FDsa r eBotnet=
+(/summationtext.1bj). The set of infected botnets is Botnetand is strictly less than the total number of IoT
+devices (Botnet⊂ED).
+(6) During the state of a Multi-vector DDoS attack, continuous and large traffic flows and
+flooding of requests from EDaand each bjofBotnetwith multiple attack vectors lead to
+exhaustion of either bandwidth or resource of FDv.T h eFDvcan never be a Blockchain
+validator.
+(7) Multi-vector DDoS attacks result in depletion of either bandwidth, resources, or both,
+where the total bandwidth of fdjisβtotaland bandwidth consumed by zombies (/summationtext.1bj)i s
+β/summationtext.1bj.Totalresourcesof fdjisγtotal,resourcesconsumedby zombies(/summationtext.1bj)ar eγ/summationtext.1bj.
+Annotation . We have carried out the implementation of the proposed consortium Blockchain
+networkwithvariousnumbersofvalidators.However,optimalperformanceisachievedwhenthe
+validators are set to 6 (refer to Figure 11(b)). So, we have considered the same throughout this
+article.
+4.4 Methodology
+This subsection presents the methodology of the OTI-IoT framework, which consists of two se-
+quentialphases,namely:
+(1)Phase1: AttackpreventionwithIPSmodule: ThepreventionofMulti-vectorDDoSattacksis
+performed by a consortium Blockchain network. The attack prevention and access control
+smart contractof theIPSmodule isresponsiblefor preventingmulti-vector DDoSattacks.
+(2)Phase 2: Attack detection with IDS module: The detection of Multi-vector DDoS attacks in
+IoT networks is carried out using a novel IDS scheme with multiple IDS instances that are
+designedusingdeeplearningmodelswithLSTM,GRU,Bi-LSTM,Bi-GRU,andstackedGRU
+layers.EachBlockchainvalidatorrunsaninstanceofanIDStodetectmalicioussources.The
+alertmessagegenerationandpropagationsmartcontractutilizestheinformationaboutthe
+detectedattacks.
+The overall flow of the proposed framework is depicted in Figure 3which can be elaborated as
+follows:
+Step 1:TheIoTdevicesinitiatetherequestforservicefromasetoffogdevicesbyprovidingthe
+device identificationcredentials.
+Step 2:TheconsortiumBlockchainoffogdevicesauthenticatestheIoTdevices.Theregistration
+and authenticationinformationare storedin theBlockchainledger.
+Step 3:IoTdatawillbestoredonIPFSwithauniqueCID,whichissharedamongallBlockchain
+validators.Thedatawillberetrievedusing“ipfsget”or“tipfscat”commands.Forthedatastored
+on IPFS,therespectivehashesarestoredon consortiumBlockchain.
+Step 4:We used a real-time IoT dataset, called 03-11 dataset of CICDDoS2019 and stored it
+on IPFS. This dataset is generated from consumer IoT devices, commercial IoT devices, personal
+computers, and firewalls. This dataset comprises Benign, Portmap, NetBIOS, MSSQL, UDP flood,
+and SYNfloodlabels.
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+--- Page 12 ---
+15:12 A. Aguru andS. Erukala
+Fig. 3. Theflowof proposedframework.
+Step 5:DatasetPre-processing: Datapre-processingisacrucialsteptoimprovetheefficiency,
+consistency,accuracy,quality,andreliabilityofthedatasetusedfortraining,validating,andtesting
+theproposedIDS modelswithenhancedperformance.
+(1)DataMerging. Datasetmergingwasconductedtointegrateinformationfromseveralsources,
+facilitating enriched analysis. The distinct CSV files in the 03-11 dataset of CICDDoS2019
+(Syn.csv, NetBIOS.csv, Portmap.csv, UDP.csv, and UDPLag.csv) are merged into a single
+dataset by combining the rows with common columns that share the multiple DDoS attack
+data.Thisapproachadditionallyenhancessubsequentpre-processingtechniques’efficiency
+byminimizing theneedtohandlemultiple datasetsindependently.
+(2)Data Cleaning. Data cleaning techniques identify and eliminate errors and inconsistencies
+inthedatasetby handlingthemissingand duplicateddata.
+—Handling Missing Data . As 03-11 of the CICDDoS2019 dataset constitutes a minimal pro-
+portionofmissingvalues,theimputationtechniquesareappliedbyreplacingthemissing
+value withthemean of thecorrespondingdistribution.
+—Handling Duplicate Data . Eliminating duplicate data records enhances the efficiency of
+dataanalysisand providesmore integrityby includinguniquedatainputs.
+(3)FeatureScaling. Featurescalingisasignificantdatapreparationtechniqueusedtomaintain
+consistencyandscaleforallthefeaturesinthedataset.Therangeoffeatureswasnormalized
+byre-scalingthemwithin0 to1.
+(4)LabelEncoding. Thistechniqueconvertscategoricaldataintonumericalformat,asBENIGN,
+Portmap,MSSQL,NetBIOS,Syn,and UDParelabeled with0,1,2,3,4,and5,respectively.
+(5)FeatureSelection. Handcraftedfeatureselectionwasconductedbyselectingthe24mostper-
+tinent features from the 88 features available from 03-11 of the CICDDoS2019 dataset, as
+illustratedin Figure 4.
+(6)HandlingImbalancedMulti-ClassDataset. TheCICDDoS2019consistsof56,863BENIGNand
+50,006,249DDoSattackinstancesof12types(PortMap,NetBIOS,LDAP,MSSQL,UDP,SYN,
+NTP, DNS, SNMP, SSDP, WebDDoS, and TFTP). However, the proposed IDS instances are
+intended to be trained on 03-11 dataset of CICDDoS2019, which comprises 6,157 BENIGN
+and180,650DDoSinstances.Thisdatasetimbalanceleadstopoorperformanceofthemodel
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 13 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:13
+Fig.4. Handcrafted featuresfrom 03-11 of CICDDoS2019 dataset.
+Fig. 5. Distribution of instancesin imbalanced and balanced 03-11 of CICDDoS2019 dataset.
+while predicting the minority class with a less represented class in the dataset. In the pre-
+processed03-11oftheCICDDoS2019dataset,theinstancesofeachlabelare:BENIGN:6157,
+Portmap: 28220, NetBIOS: 29830, Syn: 32210, UDP: 25580, MSSQL: 40180. For performing
+multi-labelclassification,alltheclassesarebalancedexcepttheBENIGNclass.Weleveraged
+thefollowing twomethodsto convertthisimbalanceddatasetintoa balancedone:
+—Oversampling .Oversamplingisthedataaugmentationtechniquetoconvertanimbalanced
+datasetintoabalanceddatasetbyincreasingthenumberofsamplesintheminorityclass.
+Inthe03-11datasetofCICDDoS2019,thedistributionoffivetypesofDDoStrafficishomo-
+geneous within the range of [20,200 – 40,200]. However, BENIGN is the only minor class
+withsignificantly fewerinstancesthantheDDoSinstances,asdepictedinFigure 5(a).So,
+we over sampled the BENIGN class to be within the same range as other classes. How-
+ever, oversampling may lead to over-fitting, which can be solved using the generation of
+syntheticsamples.
+—Generation of Synthetic Samples. The issue of over-fitting is mitigated using the genera-
+tion of novel samples by introducing variations in the observations rather than relying
+on duplicated data during over-sampling. Synthetic samples are created by multiplying
+thenumberofsamplesintheminorityclass(BENIGN)byfourusingmulti-labelsynthetic
+minorityover-sampling(MLSMOTE)tomaintaintheoriginalityintheminorityclass[ 35].
+Theupdateddatasetcomprises24630BENIGNsamples,makingitabalanceddatasetasit
+falls within the same range as the other samples. The class distributionbalanced 03-11 of
+theCICDDoS2019datasetfor multi-labelclassificationis illustratedin Figure 5(b).
+(7)Dataset Split. The pre-processing operation results in the balanced dataset partitioned
+into train, validation, and testing sets, whose purpose is to train the model, evaluate the
+model during training, and evaluate the final model, respectively. The stratified sampling
+is leveraged to ensure that the distribution of six target variables was consistent across
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+--- Page 14 ---
+15:14 A. Aguru andS. Erukala
+ALGORITHM 1: Algorithmic Flow of PoVconsensus
+Require: ∀fdifacilitatedwith NTP Synchronization.
+Ensure: Blockgeneration and validation withPoV.
+{(C→Commissioner −OTI),(BC→Butler−OTI−Candidate )and(B→Butler−OTI)}∈FD
+|FD|=m,|C|=Nc
+(O→Ordinary −OTI−Node)∈ED
+Set (BatchTimeout ||PreferredMaxBytes);
+Transactions T={AM}{AMis generated fromthe Smart Contractfor AlertMessageGeneration }
+Group all TasBlocknew
+if|Votes(B)| ≥Nc
+2then
+Blocknewis verifiedand appended totheBlockchain;
+Updatethe worldstateaccording to RWSet;
+else
+Return“Elect Binnext Tenure”
+endif
+the three subsets of data. The split ratio for training, validation, and testing the proposed
+IDS instances is 7:2:1. In particular, 70% data is used for training (Benign: 17,241, Portmap:
+19,754, NetBIOS: 20,881, Syn: 22,547, UDP: 17,906, MSSQL: 28,126), 20% of data is leveraged
+forvalidation(Benign:4,926,Portmap:5,644,NetBIOS:5,966,Syn:6,442,UDP:5,116,MSSQL:
+8,036) and 10% of data is used for testing the proposed IDS models (Benign: 2,463, Portmap:
+2,822,NetBIOS:2,983,Syn:3,221,UDP:2,558,MSSQL:4,018).
+Inthecaseofbinaryclassification,therewillbeanissueofdatasetimbalanceevenafterperform-
+ing over-sampling with the generation of synthetic samples because the number of DDoS attack
+samples and BENIGN samples are 180,650 and 24,630, respectively. However, the proposed IDS
+instances perform multi-label classification with the sample count as BENIGN: 24,630, Portmap:
+28,220,NetBIOS:29,830,Syn:32210,UDP:25,580,andMSSQL:40,180,whichareallintherangeof
+[20,200 – 40,200]. So, our work will have no implications for dataset imbalance with the updated
+balanceddatasetwithsixclasses,as depictedin Figure 5(b).
+Step 6:The Deep learning-based IDS m/primeinstances ( m/prime= 6, as per annotation) are trained and
+testedwiththepreprocesseddata. m/primenumberofuniqueIDSinstancesareinstalledon m/primevalidators
+oftheconsortiumBlockchainnetwork.
+Step 7:The proposed framework achieves the OTI through two modules, namely IPS and IDS.
+The IPS module consists of an attack prevention and access control smart contract (Algorithm 2).
+The validators of the Blockchain consortium use the PoV consensus (Algorithm 1) for generating
+the valid block. The Merkle root of the leading Butler-OTI is presented in the Figure 6. After the
+consensusisreached,thevalidblockgeneratedbytheleadingButler-OTIwillbeappendedtothe
+Blockchain.
+Step 8:Afterupdatingtheledgerateachvalidatorwithageneratedblock,asmartcontractfor
+attackpreventionand accesscontrolisexecutedtopreventaccessfrommalicious sources.
+Step 9:TheIPS modulepreventsMulti-vectorDDoSattacksinIoTnetworks.
+Step 10: An attacker injects the malicious code on the authenticated IoT devices to create a
+botnetfor launchingtheMulti-vectorDDoSattack.
+Note:We trained, validated, and tested the IDS instances on real-time 03-11 dataset of CICD-
+DoS2019 and IoT data is generated in our proposed scheme. Step 1, Step 2, and Step 3 will be
+realizedin thenearfuture.
+Step 11:TheIDSinstancesthatareinstalledonthevalidatorsoftheconsortiumBlockchainnet-
+workdetecttheattack.Iftheprobabilityofoutputlabelclassificationisgreaterthan0.5,thenthe
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 15 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:15
+Fig.6. Merkleroot of theleading butler-OTI.
+ALGORITHM 2: Smart ContractforAttack Preventionand AccessControl
+Require: Validblock BlocknewfromPoV basedSmart Contract.
+Ensure: Prevention of each bjfromaccessing all FDs.(1≤i,k≤m/prime)
+Transaction Tis generated using AM.
+if(∃fdi,DIP(bj)=SIP(fdi))then
+∀fdk∈FD−fdi
+Replicate Blocknew;
+if∃Reдistration −Request||Access−RequestfrombjandDIP(bj)=SIP(fdk)||SIP(fdi)then
+Block thetrafficfrom bjand Deny Reдistration −Request
+else
+bjisnot initiating Reдistration −Request
+endif
+Return“Deny thefurtheraccess of bjfor thewhole IoT network”
+endif
+trafficcontainsaMulti-vectorDDoSattack.Asaresult,thetrafficcanbeBENIGNorthecombina-
+tionofattackvectors:Portmap,NetBIOS,MSSQL,Syn,andUDP.ThesourceIPaddressesofattack
+originsthataredetectedbyeachvalidatoraremarkedasblacklistedIPs.Asmartcontractforalert
+generation and propagation (Algorithm 3) is responsible for broadcasting the alert message ( AM)
+as atransaction.
+Step 12:Eachvalidatorinitiatesthetransactionsthatcontaintheaddressofthesendervalidator,
+theaddressofthereceivervalidator,thesignatureofthesendervalidator,thesetofdetectedDDoS
+attack vectors, and the blacklisted IP of the malicious source bj. A feedback link from the IDS
+module to theIPS module isgiven for preventingthedetectedattacksusingtheIDSinstances.
+Step 13:TheIDSmoduleresultsinthedetectionofMulti-vectorDDoSattacksonIoTnetworks.
+After thedetection,furtheroccurrencesoftheattackswillbe preventedby thefeedbacklink.
+Step 14: Finally, the results from both IPS and IDS modules are amalgamated to achieve the
+OTI for Multi-vector DDoS attacks in IoT networks. The following subsections present the PoV
+consensus, the prevention phase using the IPS module, and the detection phase using the IDS
+module of OTI-IoT.
+4.4.1 Phase 1: Prevention of Multi-Vector DDoS Attacks using IPS Module. The consortium
+Blockchain network includes the IPS module, which is responsible for preventing Multi-vector
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+--- Page 16 ---
+15:16 A. Aguru andS. Erukala
+ALGORITHM 3: SmartcontractforAlert MessageGeneration&Propagation
+Require: A unique IDSinstalled on each FD.
+Ensure: Generation of Alert Messages ( AM).
+∃fdi,fdk⊂FDand∃bj⊂ED
+if(βfdi≈β/summationtext.1bj||γfdi≈γ/summationtext.1bj)then
+IoT Networkis pronetoDDoS attack &Generate Alert-Message( fdi,fdk);
+else
+Return“BypassLegitimate Traffic”
+endif
+Function Generate Alert Message( fdi,fdk){
+ifLabel(idsi)= Portmap ∨MSSQL∨NetBIOS ∨Syn∨UDP &DIP(bj)=SIP(fdi)then
+AM=(SIP(fdi)|DIP(fdk)|S(fdi)|BIP|[MAV]);
+{SIP(fdi)- SourceIP of thevalidator that sendsthe AM.}
+{DIP(fdk)- Destination IP of thevalidator that receives the AM.}
+{S(fdi)- Signature of thesender validator.} { BIP- SourceIPaddress of bjas blacklisted IP.}
+{DIP(bj)- Destination IPaddress of bj=SIP(fdi)}
+{[MAV]- List of detected attack labels} { [MAV]-[Portmap ,MSSQL,LDAP,NetBIOS ,Syn,UDP],1≤
+|MAV|≤5}
+endif
+DDoSattacks.TheIPSmodulehasanattackprevention&accesscontrolsmartcontract(Algorithm
+2)thatpreventsbotnetsfromaccessingtheservicesoffogservers.WeemployedaPoValgorithm
+forachievingconsensusamongBlockchainvalidators.
+Proofof Voting (PoV)Consensus:
+For achieving consensus in OTI-IoT, the PoV is employed as it is the best lightweight consensus
+for consortium Blockchain networks [ 13]. In addition, unique confirmed blocks and lower block
+validation timesare theproven advantagesof PoV consensusforconsortiumBlockchains.
+AuniqueblockwiththehighestvotecountwillbeaddedtotheBlockchain.Theresponsibilities
+oftherespectiverolesarepresentedinTable 3.Aninequationcanbeconstructedforrepresenting
+the entire number of roles as Nall≤Nc+Nb+Nbc. The consensus is reached when a new
+valid block is added to the Blockchain. As depicted in Figure 6, the transactions generated by
+validators and their respective hashes are stored in the Merkle tree of the validator, which is the
+current leading Butler-OTI. Transactions Tx01andTx02have received more thanN
+2+1 votes
+from the validators with the role of Commissioner-OTI; hence, only these two transactions are
+added to the final block. The remaining transactions Tx03,Tx04,Tx05,Tx06,andTx07haven’t
+receivedtherequiredvotesandwillbeexcludedfromthefinalblockthatistobeappendedtothe
+Blockchain.
+SmartContract-1: AttackPreventionandAccessControlSmartContract .Avalidblock, Blocknew,
+isgeneratedandappendedtotheBlockchainledgerwhenconsensusisreached.Theledgerateach
+validator of the consortium Blockchain network is updated with the blocks that contain the alert
+messages. When the Destination IP of the bj∈Botnetis the Source IP of the validator fdi,t h e
+registrationrequestsandaccessrequestsaredeniedbynotonly fdibutalsoeachvalidator.So,all
+the illegitimate IoT devices bj∈Botnetwill be prevented from accessing all the services over the
+entire network. Whenever the registration request or the access request is initiated by bjfor any
+ofthevalidators,therequestis denied.
+4.4.2 Phase 2: Detection of Multi-Vector DDoS Attacks using IDS Module. In Phase 2, the pres-
+enceofMulti-vectorDDoSattacksisdetectedusingmultipleIDSinstances.Toachievelightweight
+characteristicswithfewertrainingparameters,lowermemoryusage,andfasterexecutiontimein
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 17 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:17
+Fig.7. Architecturesfor thesixinstances of IDS.
+processing the time series IoT data samples, we have developed IDS instances using LSTM and
+GRU variants[ 36].
+The detection phase of the proposed framework is carried out using m/primenumber of deep
+learning-based models as instances of IDS, which are developed using “ong Short-Term Memory
+(LSTM),” “Bi-directional Long Short-Term Memory (Bi-LSTM),” “Gated Recurrent Unit (GRU)”,
+“Bi-directional Gated Recurrent Unit (Bi-GRU),” and “Stacked GRU” layers. Each validator in
+the Blockchain consortium is installed with a unique instance of IDS. Figure 7(a) shows the
+internal architecture for Instance-1 of IDS with 1 hidden LSTM layer. Similarly, Figure 7(b) for
+Instance-2 of IDS with 1 hidden Bi-LSTM layer, Figure 7(c) for Instance-3 of IDS with 1 hidden
+GRU layer, Figure 7(d) for instance 4 of IDS with 1 Bi-GRU layer, Figure 7(e) for Instance-5 of
+IDS with 2 stacked GRU layers, and Figure 7for Instance-6 of IDS with 3 hidden stacked GRU
+layers.
+AlltheseIDSinstancesaretrainedandtestedusingthe03-11datasetofCICDDoS2019andreal-
+time IoT data which is stored on IPFS with six output classes of the Multi-vector DDoS attack.
+Thesmartcontractforalertmessagegenerationandpropagation(Algorithm 3)getsthedetection
+resultsfromvalidatorsandgeneratesthetransactionsofalertmessages.Afeedbackloopfromthe
+IDS module to the IPS module enables the further prevention of attacks even if the authenticated
+devices becomemalicious.
+Smart Contract-2: Alert Message Generation and Propagation Smart Contract. This smart
+contract generates alert messages for the incoming data containing the attack vectors, including
+Portmap, MSSQL, LDAP, NetBIOS, Syn, and UDP. The pseudo-code of the smart contract is
+presented in Algorithm 3. Whenever the bandwidth ( βfdi) or resources ( γfdi) of a validator are
+exhausted, an alert message AMis broadcasted over the consortium Blockchain network. The
+contentsofthealertmessagearetheSourceIPofthevalidatorthatsendsthe AM,theDestination
+IP of the validator that receives the AM,S(fdi)( signature of the sender validator), the Source IP
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+--- Page 18 ---
+15:18 A. Aguru andS. Erukala
+addressof bjasablacklistedIP,theDestinationIPaddressof bj=SIP(fdi)andthelistofdetected
+attacklabels.
+5 PERFORMANCEEVALUATION
+This section presents the performance evaluation of IoT-OTI on a personal Ethereum Blockchain
+that includes the implementation details, results, and comparison with state-of-the-art mecha-
+nisms. We performed the validation of OTI-IoT framework using smart contract testing and plat-
+form testing. To discover the vulnerabilities and bugs in smart contract code, we performed vali-
+dationofsmartcontractsusingtheMochatestingframeworkandChaiassertionlibrary.Toassess
+the end-to-end performance of OTI-IoT, we performed platform testing on personal Ethereum in
+termsof transactionthroughput,blockvalidation time,and validation latency.
+5.1 Experimental Setup
+This section presents the experimental setup, including the frameworks, tools, and dependencies
+forimplementingtheOTI-IoTframework.TheoverallimplementationiscarriedoutontheUbuntu
+22.04OperatingSystem.
+5.1.1 Frameworks and Dependencies. This subsection presents the tools, frameworks, and cor-
+respondingdependenciesusedwhile implementingtheOTI-IoT.
+—Google Colab. A web IDE for developing the machine learning or deep learning models in
+Python with cloud storage capabilities. The IDS models on the six validators are developed
+onthisplatform.
+—Node.js (v18.15.0) . For storing IoT raw data on IPFS. The sensor telemetry is added to IPFS,
+followed bythegenerationof thecontentidentifier(CID)[ 32].
+—Ganache. A local server that runs the personal Ethereum Blockchain. Instead of paying the
+gas fee for main Ethereum, deploying smart contracts and the Blockchain calls are carried
+outfor freeusingGanache.
+—Truffle Framework (v5.0.2 (core: 5.0.2)) . This dependency enables the development, testing,
+anddeployment of smartcontractsontheEthereumBlockchain.
+—Solidity(v0.5.0(solc-js) ).Ahigh-levelprogramminglanguageusedfordevelopingsmartcon-
+tracts.
+—Metamask. This browser extension enables access to the Ethereum Blockchain and interac-
+tion with smart contracts through a personal account. It acts as an Ethereum wallet in the
+browser.
+—web3.js.TheJavaScriptlibrarythatfacilitatestheconnectionbetweentheclient-sideapplica-
+tionandtheEthereumBlockchainnetwork.Inaddition,theinteractionwithsmartcontracts,
+access to on-chain events, fetching of Blockchain data, creation of accounts, and signing of
+transactionsarefeaturesofweb3.js.
+—MochaTesting Framework .AJavaScript-basedtestframeworkwithaccuratereporting.
+—ChaiAssertionLibrary. Thisframeworktestswhetherthesmartcontractsareinitializedprop-
+erly,andeachvalidatoroftheconsortiumBlockchainnetworkbroadcaststhealertmessages.
+5.2 Testing theDeploymentof Smart Contractson Ethereumusing Mocha
+WehavetestedthedeploymentofbothsmartcontractsontheMochaTestingFramework.Figure 8
+and Figure 9depict the console outputs of Attack Prevention & Access Control Smart Contract
+andAlertMessageGeneration&PropagationSmartContractdeploymentsonpersonalEthereum
+Blockchain.Theseresultsincludethetransactionhash,blocknumber,blockhash,gasused,cumu-
+lativegasused,effectivegasprice,andtheeventstatusforthedeploymentofeachsmartcontract.
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 19 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:19
+Fig.8. ConsoleOutput of AttackPrevention &Access ControlSmart Contract
+Fig.9. Console outputof alert messagegeneration &propagation smartcontract.
+5.3 Resultsof OperationalThreat Intelligence bythe ValidatorsofEthereum
+Blockchain
+Table3presents the model parameters for all six IDS models. The number of hidden layers is
+modified accordingto thespecifiedarchitecturesof eachinstance,asmentioned inFigure 7.
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+--- Page 20 ---
+15:20 A. Aguru andS. Erukala
+Table 3. Model Parameters of IDSModels
+Model
+ParametersLoss Function OptimizerActivation
+FunctionNo.ofEpochs,
+BatchsizeLearningRate
+Selective
+choicesCategorical
+Cross-entropyAdam Softmax 40,1000 0.001
+Table 4. Detected Malicious SourceIP AddressbyBlockchain validators
+BlockchainValidators Detected SourceIPs bythe validators
+validator-1 ’172.16.0.5’,’192.168.50.4’,’192.168.50.9’,’192.168.50.254’,
+’54.213.45.184’,’8.6.0.1’,’192.168.50.7’
+validator-2 ’172.16.0.5’,’192.168.50.4’,’192.168.50.7’,’13.68.93.109’,
+’172.217.6.238’,’204.154.111.130’
+validator-3 ’172.16.0.5’,’192.168.50.4’,’192.168.50.8’,’192.168.50.253’,
+’192.168.50.6’,’54.208.7.225’,’54.201.6.28’,’192.168.50.9’
+validator-4 ’172.16.0.5’,’192.168.50.4’,’52.1.142.68’,’69.172.216.111’
+validator-5 ’172.16.0.5’,’192.168.50.4’,’204.154.111.130’,’172.217.2.162’,
+’69.172.216.58’
+validator-6 ’172.16.0.5’,’192.168.50.4’,’199.166.0.200’
+Table 5. PerformanceMetrics:Contextual Definitions
+Metric Formula Contextual Definition
+Accuracy(TN+TP)
+(TP+TN+FP+FN)ProbabilitythattheIoTtrafficiscorrectlyclassified.
+PrecisionTP
+TP+FPTheproportionof positivelyidentifiedattack
+vectors.
+RecallTP
+(TP+FN)Thepercentageof correctlyidentifiedattackvectors
+outoftotalattackvectors.
+FAR(FN+FP)
+(TP+TN+FP+FN)Probabilitythata recordisincorrectlyclassified.
+(whetherit isan attackornormaltraffic).
+SensitivityTP
+(TP+FN)Theeffectofuncertaintyineachuncertaininputon
+eachIDS model’soutput.
+SpecificityTN
+(TN+FP)Theprobabilityof testattackswithoutresulting
+falsepositives.
+FPRFP
+(TN+FP)=1−SpecificityTheprobabilityof testattackswithoutresulting
+truenegatives.
+F1-Score 2∗Precision ∗Recall
+Precision +RecallNumberof timestheIDSmodels made a correct
+predictionacrosstheentiredataset.
+MCC(TP×TN−FP×FN)√
+(P)(TP+FN)(TN+FP)(N)Thequalityof anytwo IDSmodels
+Note:TP:“True Positives”; TN: “True Negatives”; FP:“False Positives”; FN: “FalseNegatives”.
+Each instance of the IDS is installed on the validators of the Blockchain consortium. So, the
+detected malicious source IP addresses are broadcasted to other validators to achieve the OTI fea-
+tures for preventing attacks. Table 4presents the detailed description of IDS and the detected
+sourceIPaddressesofthemaliciousIoTdevices.Table 5presentsthecontextualdefinitionsofthe
+performancemetricsfor evaluatingthedetectionefficiencyof Blockchainvalidators.
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 21 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:21
+Fig. 10. Confusion matrices of sixinstancesof IDS.
+5.3.1 Performance Analysis of OTI-IoT Framework. Figure10depicts the confusion matrices
+of IDS instances. Based on the results of confusion matrices, we have acquired the performance
+metrics of eachvalidator against all outputlabels as presentedin the Table 6.Figure11(a)depicts
+theattackdetectionaccuracybyeachvalidatoroftheconsortiumBlockchainnetwork.Validator-6
+exhibits the highest detection accuracy of 95.8 and the lowest accuracy observed by Validator-3.
+The validators running the IDS instances with Bi-LSTM, Bi-GRU, and stacked-GRU exhibit opti-
+mal performance metrics compared to the GRU and LSTM-based IDS architectures. In addition,
+increasing the number of stacked GRU layers improves the classification performance of attack
+vectors.However,theperformancedecreaseswhenthestackedGRUlayersaresetto4.So,wehave
+considered up to three stacked GRU layers. The increased number of hidden layers in the traffic
+classificationmodelsimprovesefficiencyuptoacertainlimit.Consideringtheoverallperformance
+metrics, the effectiveness of the validators can be presented in descending order, as presented in
+Equation( 1):
+validator −6≥validator −5≥validator −2≥validator −4≥validator −3≈validator −1( 1 )
+WeanalyzedthedetectionandpreventioncapabilitiesoftheproposedOTI-IoTintermsofblock
+validation time, validation latency, attack detection time, and attack prevention rate. Figure 11(b)
+depictsthetransactionthroughputbasedonthenumberofsubmittedtransactionsbyvariousnum-
+bersofvalidators.ItcanbeseenthattheoverallthroughputofOTI-IoTisoptimalwhenthenumber
+ofvalidatorsis6.So,throughoutthisarticle,weconsidered m/primeas6.Figure 11(c)presentstheblock
+validationtimebyvariousvoting-basedconsensusalgorithmssuchasRipple,Raft,ProofofTrust
+[37], and PoV. The PoV results in a lower block validation time among these algorithms with any
+number of transactions. Figure 11(d) presents the validation latency by various Blockchain val-
+idators. It can be concluded that the validation latency is directly proportional to the number of
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+--- Page 22 ---
+15:22 A. Aguru andS. Erukala
+Table 6. Performance Metricsof IDSModels on Each validator
+validators Metrics Labels
+Benign Portmap NetBIOS Syn UDP MSSQL
+Precision 0.87573271 0.881873 0.88258445 0.89186663 0.86979561 0.92081568
+Recall 0.9139478 0.88093551 0.90211197 0.88854393 0.89835809 0.8653559
+F-Score 0.89443225 0.88140401 0.89224138 0.89020218 0.88384615 0.89222479
+validator-1 FAR 0.02930099 0.0370555 0.0360031 0.03910491 0.03345519 0.04652709
+Sensitivity 0.9139478 0.88093551 0.90211197 0.88854393 0.89835809 0.8653559
+Specificity 0.979618 0.97813813 0.97624577 0.97660622 0.97780072 0.97869763
+FPR 0.020382 0.02186187 0.02375423 0.02339378 0.02219928 0.02130237
+MCC 0.87769974 0.85944600 0.87070769 0.8664158 0.86446417 0.86327061
+Precision 0.98712625 0.97924866 0.97829891 0.98163934 0.96738296 0.98225727
+Recall 0.96547522 0.96611366 0.96813301 0.99270557 0.98553557 0.99203584
+F-Score 0.9761807 0.97263682 0.97318942 0.98714144 0.9763749 0.98712234
+validator-2 FAR 0.00652639 0.00866434 0.00866434 0.00438843 0.00686396 0.00585124
+Sensitivity 0.96547522 0.96611366 0.96813301 0.99270557 0.98553557 0.99203584
+Specificity 0.99797544 0.99611806 0.99583529 0.99620545 0.99441377 0.99476592
+FPR 0.00202456 0.00388194 0.00416471 0.00379455 0.00558623 0.00523408
+MCC 0.97248029 0.96752116 0.96804127 0.98451834 0.97241753 0.98335698
+Precision 0.86824718 0.8776877 0.8815445 0.89092604 0.85810306 0.91991342
+Recall 0.91109299 0.88235294 0.90190827 0.89009624 0.89835809 0.84619214
+F-Score 0.88915423 0.88001414 0.89161013 0.89051095 0.87776929 0.88151413
+validator-3 FAR 0.03084505 0.03760106 0.03627201 0.03904087 0.03544136 0.05061469
+Sensitivity 0.91109299 0.88235294 0.90190827 0.89009624 0.89835809 0.84619214
+Specificity 0.97827759 0.97722499 0.97598036 0.97634293 0.97548387 0.97891738
+FPR 0.02172241 0.02277501 0.02401964 0.02365707 0.02451613 0.02108262
+MCC 0.87159211 0.85772483 0.86991498 0.86675532 0.85736462 0.85060253
+Precision 0.96726815 0.96074965 0.96932299 0.95533094 0.95903238 0.96424168
+Recall 0.94004894 0.96279235 0.95219952 0.97148541 0.96128275 0.97798899
+F-Score 0.95346432 0.96176991 0.96068496 0.96334046 0.96015625 0.97106668
+validator-4 FAR 0.01268892 0.01218137 0.01268892 0.01257613 0.01150462 0.01314009
+Sensitivity 0.94004894 0.96279235 0.95219952 0.97148541 0.96128275 0.97798899
+Specificity 0.99489529 0.99255533 0.99413944 0.99069041 0.99308072 0.98944226
+FPR 0.00510471 0.00744467 0.00586056 0.00930959 0.00691928 0.01055774
+MCC 0.94624925 0.95452576 0.95317417 0.9558001 0.9534342 0.96260735
+Precision 0.99379653 0.99218195 0.98018081 0.99076822 0.97587131 0.99527598
+Recall 0.97563946 0.98936924 0.97644614 0.99306015 0.9960907 0.9962668
+F-Score 0.9846343 0.9907736 0.97830991 0.99191286 0.98587735 0.99577114
+validator-5 FAR 0.00421965 0.00292562 0.00703274 0.00275684 0.00410712 0.00191291
+Sensitivity 0.97563946 0.98936924 0.97644614 0.99306015 0.9960907 0.9962668
+Specificity 0.99902031 0.99852862 0.99617116 0.99810144 0.99585962 0.99861878
+FPR 0.00097969 0.00147138 0.00382884 0.00189856 0.00414038 0.00138122
+MCC 0.98224500 0.9890365 0.9741157 0.99025218 0.98354545 0.99453534
+Precision 0.99593826 0.99362832 0.99651325 0.99867021 0.99182243 0.99504091
+Recall 0.9955339 0.99468462 0.98995497 0.99602122 0.99569977 0.9987556
+F-Score 0.99573604 0.99415619 0.99322328 0.99734396 0.99375732 0.9968948
+validator-6 FAR 0.00118217 0.00185769 0.00219545 0.0009007 0.0018014 0.00140734
+Sensitivity 0.9955339 0.99468462 0.98995497 0.99602122 0.99569977 0.9987556
+Specificity 0.99934645 0.99879534 0.99932782 0.99972878 0.99861897 0.99854503
+FPR 0.00065355 0.00120466 0.00067218 0.00027122 0.00138103 0.00145497
+MCC 0.99504986 0.99305206 0.99192108 0.9968029 0.99270733 0.99598783
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 23 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:23
+Fig.11. Graphical representationfor theperformancemetrics of OTI-IoT.
+Table 7. AttackDetection Time of Each Validator onReal-Time Datasets (inSeconds)
+Real-timeDDoS
+Attack DatasetsValidator-1 Validator-2 Validator-3 Validator-4 Validator-5 Validator-6
+Testbeddata onIPFS 10.94 10.87 10.93 10.91 10.81 10.51
+CICDDoS2019 Dataset 10.91 10.8 10.88 10.81 10.49 10.3
+submitted transactions, and the lowest validation latency is observed when the number of valida-
+torsis 6.
+5.4 Detection Time and Framework ComplexityofOTI-IoT
+ThissectionpresentstheattackdetectiontimeandcomplexityanalysisoftheOTI-IoTframework.
+Table7presents the detection time of each validator trained on two real-time DDoS datasets, in-
+cludingtestbeddataonIPFSandCICDDoS2019.Thedetectiontimeisapproximatelythesamefor
+both datasets. However, Validator-6 takes the least time and Validator-1 takes the most time to
+detectthepresenceof Multi-vectorDDoS attacks.
+ThecomplexityoftheOTI-IoTframeworkisevaluatedinBigOnotation.Thealgorithmforat-
+tack prevention and access control smart contract incurs a time complexity of O(m+n). The outer
+if loop checks mconditions to verify that the destination address of the botnet is the same as the
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+--- Page 24 ---
+15:24 A. Aguru andS. Erukala
+Table 8. Comparative Studyof TimeComplexity inExistingBlockchain-Based DDoS Defense Systems
+Ref.Keyfeatures BlockchainType Platform Timecomplexity
+[38]Anti-DDoS withcross domainauthentication Consortium & Permissioned Ethereum O(n3)
+[39]Decentralizedauthenticationfor DDoS defense Permissionless Ethereum -
+[40]DDoS preventionwithsmartcontract-based PKI Permissioned Ethereum O(nloдn)
+[41]Multi-attackresilience Permissionless Custom O(n2)
+OTI-IoTMulti-vector DDoS detectionand prevention
+using smartcontract-based OTIPermissioned Ethereum O(n)
+Fig. 12. A comparison: Detection timebasedonnumber of attack detection instancesin[ 8] andOTI-IoT.
+addressofthefognode.Theinnerifloopchecks nconditionstoverifywhetherthebotnetdevice
+requests any of the fog nodes of the Blockchain network. The best case is when both conditions
+match at first, resulting in constant time. The algorithm for alert message generation and propa-
+gationsmartcontractincursatimecomplexityof O(C)+O( v2).Verifyingthelimitsofbandwidth
+and resource consumption takes a constant time c. The number of alert messages that will be
+propagatedin theBlockchainnetworkisv×(v−1)
+2,andthetime complexityis O(v2)wherevisthe
+numberofBlockchainvalidators.Inconclusion,onlyonefunctiontakesquadraticcomplexity,and
+other functions take constant and linear time complexity. As the number of validators is signifi-
+cantlylessthanthenumberofedgedevices(ResearchAssumption2inSection 4.3),thequadratic
+complexityisnegligible.ThecomplexityofProofofVotingconsensusis O(n),wheretherewillbe
+ncomparisonstocheckthenumberofvotesforeachbutler.TheoverallcomplexityofOTI-IoTis
+linear, i.e., O(n).Table8presents the time complexity of existing works on DDoS defense and the
+proposedframework resultsinthelowest time complexity.
+5.5 Performance Comparisonof ProposedOTI-IoT with State-of-the-ArtWorks
+Inthissubsection,wecomparetheperformanceofOTI-IoTwithstate-of-the-artBlockchain-based
+DDoSpreventiontechniques,whichprovesthenoveltyandefficiencyoftheproposedframework.
+Figure12presents the comparison of attack detection time by various numbers of detection
+instances. We have compared our proposed OTI-IoT with the results of [ 8]. The 15 detection in-
+stances are the optimal number of detection models, which takes a minimum detection time of
+6.7minutes.However,ourproposedsystemexhibitstheminimumdetectiontimeforMulti-vector
+DDoSattacksin 5 minutesusingsixvalidatorsfromtheconsortiumBlockchain.
+Figure13depicts the comparison of attack detection time by various peers in [ 15] against the
+proposedOTI-IoT.Thedetectionmodelsin[ 15]areShadowNetusingUDP(SN),ShadowNetusing
+sFlow(ESF),anddetectionatthevictimusingsFlow(VSF).Amongthem,SNexhibitsalowerdetec-
+tion time for application and network layer DDoS attacks. However, Validator-6 of our proposed
+frameworkconsumestheleasttime for detectingMulti-vectorDDoS attacks.
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 25 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:25
+Fig. 13. Acomparison: Detection timebyattack detectionpeers of [ 15]and OTI-IoT.
+Fig. 14. A Comparison: %of prevented attacks by[ 15]and OTI-IoT.
+Moreover,thepreventioncapabilityoftheOTI-IoTisprovenbasedontherate,or%ofprevented
+attacks. The IPS schemes in [ 15] and the consortium Blockchain validators of OTI-IoT schemes
+are compared based on their attack prevention capability. The prevention rate of network layer
+attacksiscomparativelyhigherthantheapplicationlayerattacks(Figure 14).However,validator-
+6,validator-5,and validator-2exhibit ahigherpreventionrateof Multi-vectorDDoS attacks.
+6 DISCUSSIONS
+6.1 Implications
+We employed a “Prevent-then-Detect” paradigm for achieving the OTI for Multi-vector DDoS at-
+tacksinIoTnetworks.AmalgamatingtheIPSandIDSmodulesoftheconsortiumBlockchainnet-
+workforachievingtheOTIistheprincipalkeyfindingofthisresearchwork.Theprimarystrength
+oftheproposedframeworkisthedefenseagainstthecomplexvariantofDDoS,calledMulti-vector
+DDoS. In addition, the instances of IDS are trained using both static datasets and real-time data,
+and effective attack prevention is achieved. However, the intensity of the detected attacks cannot
+bebroughtdownwiththeproposedframework.Toachievethis,wewillimplementaBlockchain-
+basedMulti-vectorDDoSmitigation strategyin thefuture.
+The registration identity information of an IoT network’s EDsa n dFDs is stored on IPFS. The
+throughputoftheBlockchainisincreasediftheIoTdataisstoredoff-chainincontent-addressable
+formwithintegrity.Wehavedesignedsmartcontractsforblock-listingmaliciousIPaddresses,the
+generation of alert messages, and access control. The OTI-IoT framework generates an effective
+attackpreventionmechanismbyintegratingthecollaborativeIDSresultswiththeBlockchainnet-
+work. The IDS schemes for effective DDoS detection in IoT networks are presented in [ 24], [25],
+and[27].TheTIframeworksimplementedonEthereumBlockchainresultinintelligentdetection
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+--- Page 26 ---
+15:26 A. Aguru andS. Erukala
+and cyber-attack prevention are discussed in [ 42] and [6]. The threat mitigation schemes imple-
+mented on Hyperledger Fabric are addressed in [ 20] and [21]. After a profound study on state-of-
+the-art techniques, we concluded that amalgamating deep learning-based IDS instances and the
+consortium blockchain would result in a productive OTI framework for preventing Multi-vector
+DDoSattacksinIoTnetworks.ThescalabilityparametersoftheBlockchain-basedframeworkare
+blockfrequency,blocksize,programmableworkload(No.ofsmartcontracts),networksize(No.of
+nodes),networkstructure,andworkloadquantizability.AsdepictedinFigure 11,theattackdetec-
+tionaccuracy,throughput,validationtime,andlatencydependonthescalableparameters,which
+provesthescalabilityof theOTI-IoT framework.
+6.2 Evaluations
+Afteranalyzingtheexperimentalresults,itisconcludedthattheproposedschemeontheEthereum
+Blockchain exhibits optimal performance metrics compared to state-of-the-art techniques. Our
+work is very effective in preventing Multi-vector DDoS attacks in the IoT environment, as it is
+furnishedwithcollaborativeand distributedfeatures.
+Applicability of Proposed Framework in Consumer and Commercial IoT Networks. The prevent-
+then-detect strategy of the proposed OTI-IoT framework prevents Multi-vector DDoS attacks us-
+ing Blockchain-based IP address blacklisting with deep learning-based threat intelligence. The
+proposed framework can be deployed in consumer IoT networks designed for personal use and
+commercial IoT networks designed for business empowerment to improve operational efficiency
+andenhanceindustrialproductivity.Multi-vectorDDoSattacksfrightfullyimpactbothconsumer
+and commercial IoT networks. As depicted in the proposed OTI-IoT framework, Figure 1,t h eI o T
+sensing layer (Layer 1) comprises both consumer and commercial IoT devices that are vulnerable
+toMulti-vectorDDoSattacks.
+Applicability criteria for assessing the practical usefulness of the proposed framework in real-
+world scenariosareanalyzed basedonthefollowing five factors.
+—Relevance. The relevance of the proposed frameworks addresses the research problem of
+Multi-vector DDoS prevention in IoT networks using Blockchain-based operational threat
+intelligence.
+—Practical Validity. Feasible implementation of the OTI-IoT framework is presented on per-
+sonalEthereum,and smartcontractsare testedusingMocha.
+—Flexibility towards Multiple Smart Environments. The proposed framework is adaptable and
+generalizableinvariousapplicationsandservicesofconsumerandcommercialIoTnetworks,
+aspresentedin Table 9and Table 10.
+—Usability. AnovelandsimpletechnicalintegrationofdeeplearningandBlockchaintechnol-
+ogy resultsinthecomprehensibilityand applicabilityof OTI-IoT.
+—Scalability. OTI-IoTcanbescaledupanddownatLayer1,Layer2,andLayer3withdifferent
+levels of complexity.
+TheapplicabilityofOTI-IoTinbothconsumerandcommercialIoTnetworksisevaluatedbased
+onthreecriteria:decentralizeddetection,collaborativeprevention,andsmartcontractautomation.
+6.2.1 Applicability of OTI-IoT in Consumer IoT Networks. The widespread use of vulnerable
+consumerIoTdevicesimprovestheattacksurfaceforMulti-vectorDDoSattacks.Table 9presents
+the applicability criteria of OTI-IoT in most significant consumer IoT networks including smart
+homes,wearables,andconnectedvehicles.
+6.2.2 Applicability of OTI-IoT in Commercial IoT Networks. Even though commercial IoT net-
+works exhibit more robust security measures with professional monitoring than consumer IoT
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 27 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:27
+Table 9. Applicabilityof theProposedOTI-IoTinConsumer IoTNetworks
+Consumer
+IoT NetworksApplicabilitycriteria
+Decentralizeddetection Collaborative prevention Smartcontractautomation
+Smart homesSmart hubs,integrated Wi-Fi
+routers, orchestration
+gateways, andsmart energy
+management gatewaysin
+smart homes are capable of
+hosting proposedIDS models
+fordecentralizeddetection.Multi-vectorDDoStraffic
+frommalicious voice
+assistants,smart bulbs,smart
+thermostats, smart security
+cameras,smart door locks,
+smartsensors,and smart
+Plugsisprevented
+collaboratively.OTI-IoT automates security
+monitoring, alerting, and
+accesscontrol usingalarms
+basedonpredefinedconditions
+inSmart contract-1 and Smart
+contract-2.
+WearablesSmart phones, BLEhubs,
+cellular gateways,andNFC
+gateways host the proposed
+IDS models.Multi-vectorDDoSattack
+traffic generatedfrom fitness
+trackers,smart watches,
+wearable cameras,smart
+jewelry,and accessoriesare
+collaboratively preventedby
+the Blockchainnetwork.Smart contracts ensurethe
+automatedsignaling potential
+of OTI-IoT withtimely alerts
+about maliciouswearables.
+Connected
+vehiclesIn-vehicle communication
+gateways, TelematicsControl
+Unit (TCU), Onboard
+Diagnostics (OBD)gateway,
+Over-the-Air(OTA)update
+gateway, andInfotainment
+gateway of the connected
+vehiclescanbe installed with
+proposed IDSmodels.Telematicsdevices,Onboard
+Diagnostics(OBD)Dongles,
+AdvancedDriverAssistance
+Systems(ADAS), Remote
+Vehicle Control and
+Monitoring Devices.Dedicatedconnected-vehicle
+securitysystemscanbe
+designedwith smart contract
+automation anddata
+preservationin vehicular
+networks.
+networks, they are vulnerable to sophisticated Multi-vector DDoS attacks. Table 10presents the
+applicabilitycriteriaof OTI-IoTin most significantcommercialIoTnetworksincludingindustrial
+IoTnetworks,smart agriculture,smart cities,smarthealthcareand supplychainmanagement.
+6.3 Limitations
+Themajorlimitationofthisstudyisthatwehavenotdiscussedtheidentificationandauthentica-
+tion of IoT devices. The design of a lightweight authentication scheme will be performed in the
+nearfuture.
+7 CONCLUSION AND FUTURE WORK
+This work proposes a novel Blockchain-based OTI framework, called OTI-IoT, for Multi-vector
+DDoSattacks.TheOTI-IoTframeworkisbasedona“Prevent-then-Detect”paradigmusingacon-
+sortiumBlockchainnetworkwithanIPSandIDSmodules.Thedetectionresultsfromeachvalida-
+tor are broadcasted as transactions of alert messages using an alert generation and propagation
+smart contract. A feedback loop from the IDS module to the IPS module enables a higher preven-
+tion ratefordetectedattacks.
+The proposed framework is implemented on Ethereum, and the instances of IDS are imple-
+mented in Python. The attack detection capability of multiple validators is measured in terms
+ofaccuracy,precision,recall,f-score,sensitivity,specificity,andMatthewsCorrelationCoefficient.
+OTI-IoTresultshaveproventheirefficiencyintermsoflowerattackdetectiontime,lowerblockval-
+idationtime,andahigherattackpreventionratethanstate-of-the-arttechniques.So,theproposed
+OTI-IoT framework executes effective detection and prevention of Multi-vector DDoS attacks in
+IoTenvironments.
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+--- Page 28 ---
+15:28 A. Aguru andS. Erukala
+Table 10. Applicabilityof theProposedOTI-IoTinCommercial IoTNetworks
+Commercial
+IoTNetworksApplicabilitycriteria
+Decentralized detection Collaborativeprevention Smart contract automation
+IndustrialIoTIDSmodels aredeployed
+onProtocolgateways,
+Fieldbus gateways, PLC
+(Programmable Logic
+Controller)gateways,
+supervisorycontroland
+dataacquisition (SCADA)
+gateways, IndustrialVPN
+gateways, Industrial
+Ethernetgateways,hubsin
+IIoT networks.Thedetected Multi-vector
+DDoS attack trafficthat s
+generated fromthe
+compromisedsensors,
+actuators,RFIDtags,smart
+meter,industrialwearables,
+andpredictive maintenance
+systemsisprevented using
+OTI-IoT toavoidproduction
+downtime, safetyrisks,and
+financial losses.Dedicated IndustrialSecurity
+andControlSystems (ISCS)
+areautomated usingthe
+proposedsmartcontracts.
+Automated incidence
+responseinIIoT
+environments isachieved
+usingsmart contracts that
+implement attack detection
+andalert generation
+algorithms.
+Smart
+agricultureRemotemonitoringand
+controlgateways,
+integratedfarm
+management gateways,
+andField-to-Cloud
+gateways hostthe
+proposedIDSmodels.Soilsensors,weather stations,
+cropmonitoringdevices,
+automated irrigationsystems,
+andprecision agricultural
+equipment arevulnerable to
+launch Multi-vector DDoS
+attacks in smart agriculture.Proposedsmartcontracts
+automate theaccess control
+rightsover thefarm
+architectureby triggeringthe
+alertsupon theattack
+detection.
+SmartcitiesIntegratedcommunication
+gateways, mobile
+gateways, andIndustrial
+ControlSystem(ICS)
+gateways areinstalled
+withtheproposed
+lightweight IDS models.Theattack trafficfrom
+vulnerable environmental
+monitoringsensors,smart
+streetlights,parkingsensors,
+smartmeters,and smart
+transportationsystemsin
+smartcities is prevented
+usingtheBlockchain-based
+collaborative defense
+framework.Automated incidence
+responseinsmart cities is
+achieved usingsmart
+contracts.
+Smart
+healthcareRemotePatient
+Monitoring(RPM)
+gateways, Health
+InformationExchange
+(HIE) gateways,
+Telemedicine gateways,
+Medical Device Integration
+(MDI) gateways, Clinical
+Decision Support (CDS)
+gateways hostthe
+proposedIDSmodels.Malicious trafficfrom
+wearable health monitors,
+remotepatient monitoring
+systems(bloodglucose
+monitors,ECGmonitors,and
+pulseoximeters),andsmart
+medication dispensersare
+prevented bytheBlockchain
+network.Theautomated incidence
+responseis achieved using
+theproposedsmartcontracts
+forthe continuous availability
+of healthcare services.
+SupplyChain
+ManagementElectronicData
+Interchange (EDI)
+gateways, GPStracking
+gateways, barcode
+scanninggateways,
+RFID/NFC gateways are
+hostedonproposedIDS
+models toperform
+decentralized detection.Multi-vector DDoS traffic
+fromRFIDtags,GPS trackers,
+IoT-enabled barcode scanners
+andcondition monitoring
+sensorsisprevented bythe
+Blockchain networkof
+heterogeneous gateways.Automated threat intelligence
+sharingamong
+multi-stakeholdersgateways
+throughoutthe supplychain
+ensurestheAnti-DDoS
+environmentwithtimelyalert
+propagation.
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 29 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:29
+In the future, we will work on developing a Blockchain-based Multi-vector DDoS mitigation
+frameworkbyidentifyingandauthenticatingIoTdevicesusing AuthenticatedEncryptionwith
+Associated Data (AEAD) scheme while providing end-to-end security. In addition to detecting
+and preventing Portmap, NetBIOS, Syn, UDP, and MSSQL attack vectors, we will extend our pro-
+posedframeworkto defendagainst versatileattacksin IoTnetworks.
+REFERENCES
+[1] Aswani Devi Aguru, Erukala Suresh Babu, Soumya Ranjan Nayak, Abhisek Sethy, and Amit Verma. 2022. Integrated
+industrial reference architecture for smart healthcare in Internet of Things: A systematic investigation. Algorithms
+15,9(2022). DOI:http://dx.doi.org/10.3390/a15090309
+[2] B. B. Gupta, Akshat Gaurav, and Dragan Peraković. 2021. A big data and deep learning based approach for DDoS
+detection in cloud computing environment. In 2021 IEEE 10th Global Conference on Consumer Electronics (GCCE) .
+287–290. DOI:http://dx.doi.org/10.1109/GCCE53005.2021.9622091
+[3] Suzanne Kernes Dawe. 2023. Lumen research reveals a rise in sophisticated, complex DDoS attacks in
+Q1 2023. (04 2023). https://news.lumen.com/2023-04-25-Lumen-research-reveals-a-rise-in-sophisticated,-complex-
+DDoS-attacks-in-Q1-2023
+[4] Roumen Trifonov, Ognyan Nakov, and Valeri Mladenov. 2018. Artificial intelligence in cyber threats intelligence. In
+2018 International Conference on Intelligent and Innovative Computing Applications (ICONIC) .1 – 4 . DOI:http://dx.doi.
+org/10.1109/ICONIC.2018.8601235
+[5] MuhammadBrohi.2021.IntegrationofIoTandblockchain. TechniumRomanianJournalofAppliedSciencesandTech-
+nology3 (092021),32–41. DOI:http://dx.doi.org/10.47577/technium.v3i8.4692
+[6] SeonghyeonGongandChanghoonLee.2020.BLOCIS:Blockchain-basedcyberthreatintelligencesharingframework
+for sybil-resistance. Electronics 9,3(2020). DOI:http://dx.doi.org/10.3390/electronics9030521
+[7] Jeonghun Cha, Sushil Kumar Singh, Yi Pan, and Jong Hyuk Park. 2020. Blockchain-based cyber threat intelligence
+systemarchitectureforsustainablecomputing. Sustainability 12,16(2020). DOI:http://dx.doi.org/10.3390/su12166401
+[8] SoumyaPurohit,PrasadCalyam,SongjieWang,RajaniKanthYempalla,andJustinVarghese.2020.DefenseChain:Con-
+sortium blockchain for cyber threat intelligence sharing and defense. In 2020 2nd Conference on Blockchain Research
+& Applications for Innovative Networks and Services (BRAINS) . 112–119. DOI:http://dx.doi.org/10.1109/BRAINS49436.
+2020.9223313
+[9] DiegoMendezMenaandBaijianYang.2021.Decentralizedactionablecyberthreatintelligencefornetworksandthe
+internetof things. IoT2,1(2021),1–16. DOI:http://dx.doi.org/10.3390/iot2010001
+[10] WooseokSeoandWooguilPak.2021.Real-timenetworkintrusionpreventionsystembasedonhybridmachinelearn-
+ing.IEEEAccess 9(2021),46386–46397. DOI:http://dx.doi.org/10.1109/ACCESS.2021.3066620
+[11] Omar Dib, Kei-Léo Brousmiche, Antoine Durand, Eric Thea, and Elyes Hamida. 2018. Consortium blockchains:
+Overview,applicationsandchallenges.(092018).
+[12] Randhir Kumar and Rakesh Tripathi. 2020. Chapter 2 - blockchain-based framework for datastorage in peer-to-peer
+scheme using interplanetary file system. In Handbook of Research on Blockchain Technology , Saravanan Krishnan,
+Valentina E. Balas, E. Golden Julie, Y. Harold Robinson, S. Balaji, and Raghvendra Kumar (Eds.). Academic Press,
+35–59. DOI:http://dx.doi.org/10.1016/B978-0-12-819816-2.00002-2
+[13] Kejiao Li, Hui Li, Han Wang, Huiyao An, Ping Lu, Peng Yi, and Fusheng Zhu. 2020. PoV: An efficient voting-based
+consensus algorithm for consortium blockchains. Frontiers in Blockchain 3 (03 2020). DOI:http://dx.doi.org/10.3389/
+fbloc.2020.00011
+[14] Khalid Al-Begain, Murad Khan, Basil Alothman, Chibli Joumaa, and Ebrahim Alrashed. 2022. A DDoS detection and
+prevention system for IoT devices and its application to smart home environment. Applied Sciences 12, 22 (2022).
+DOI:http://dx.doi.org/10.3390/app122211853
+[15] Ketan Bhardwaj, Joaquin Chung Miranda, and Ada Gavrilovska. 2018. Towards IoT-DDoS prevention using edge
+computing. In USENIX Workshop on Hot Topics in Edge Computing (HotEdge’18) , Boston, MA, July 2018. USENIX As-
+sociation.
+[16] Gaofeng He, Yongrui Si, Xiancai Xiao, Qianfeng Wei, Haiting Zhu, and Bingfeng Xu. 2021. Preventing IoT DDoS
+attacksusingblockchainandIPaddressobfuscation.In 202113thInternationalConferenceonWirelessCommunications
+and Signal Processing(WCSP) .1– 5. DOI:http://dx.doi.org/10.1109/WCSP52459.2021.9613370
+[17] RahmehFawazIbrahim,QasemAbuAl-Haija,andAshrafAhmad.2022.DDoSattackpreventionforInternetofThings
+devices usingEthereum blockchain technology. Sensors22,18(2022). DOI:http://dx.doi.org/10.3390/s22186806
+[18] Asik Rahaman Jamader, Puja Das, and Biswa Ranjan Acharya. 2019. BcIoT: Blockchain based DDoS prevention ar-
+chitecture for IoT. In 2019 International Conference on Intelligent Computing and Control Systems (ICCS) . 377–382.
+DOI:http://dx.doi.org/10.1109/ICCS45141.2019.9065692
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
+--- Page 30 ---
+15:30 A. Aguru andS. Erukala
+[19] R.AkilandeswariandS.Malathi.2022.DesignandimplementationofcontrollingwithpreventingDDoSattacksusing
+bitcoinbyEthereumblockchaintechnology. JournalofTransportationSecurity 15(042022). DOI:http://dx.doi.org/10.
+1007/s12198-022-00245-x
+[20] Tong Liu, Fariza Sabrina, Julian Jang-Jaccard, Wen Xu, and Yuanyuan Wei. 2021. Artificial intelligence-enabled
+DDoSdetectionforblockchain-basedsmarttransportsystems. Sensors22(122021),32. DOI:http://dx.doi.org/10.3390/
+s22010032
+[21] Xu Han, Rongbai Zhang, Xingzi Liu, and Frank Jiang. 2020. Biologically inspired smart contract: A blockchain-
+basedDDoSdetectionsystem.In 2020IEEEInternationalConferenceonNetworking,SensingandControl(ICNSC) .1–6.
+DOI:http://dx.doi.org/10.1109/ICNSC48988.2020.9238104
+[22] BinJiaandYongquanLiang.2020.Anti-Dchain:AlightweightDDoSattackdetectionschemebasedonheterogeneous
+ensemblelearninginblockchain. ChinaCommunications 17,9(2020),11–24. DOI:http://dx.doi.org/10.23919/JCC.2020.
+09.002
+[23] Qian-yi Dai, Bin Zhang, Shu-qin Dong, and AnMin Fu. 2022. A DDoS-attack detection method oriented to the
+blockchainnetwork layer. Sec. andCommun. Netw. 2022(Jan.2022),18. DOI:http://dx.doi.org/10.1155/2022/5692820
+[24] RandhirKumar,PrabhatKumar,RakeshTripathi,GovindP.Gupta,SahilGarg,andMohammadMehediHassan.2022.
+A distributed intrusion detection system to detect DDoS attacks in blockchain-enabled IoT network. J. Parallel and
+Distrib. Comput. 164(2022),55–68. DOI:http://dx.doi.org/10.1016/j.jpdc.2022.01.030
+[25] Georgios Spathoulas, Nikolaos Giachoudis, Georgios-Paraskevas Damiris, and Georgios Theodoridis. 2019. Collabo-
+rative blockchain-based detection of distributed denial of service attacks based on Internet of Things botnets. Future
+Internet11,11(2019). DOI:http://dx.doi.org/10.3390/fi11110226
+[26] Aswani Devi Aguru and Suresh Babu Erukala. 2024. A lightweight multi-vector DDoS detection framework for IoT-
+enabled mobile health informatics systems using deep learning. Information Sciences 662 (2024), 120209. DOI:http:
+//dx.doi.org/10.1016/j.ins.2024.120209
+[27] Omkar Shende, R. Pateriya, Priyanka Verma, and Anupama Jain. 2021. CEBM: Collaborative Ensemble Blockchain
+Modelfor Intrusion Detectionin IoTEnvironment.(072021). DOI:http://dx.doi.org/10.21203/rs.3.rs-702181/v1
+[28] Erukala Babu, Ajay Kumar Dadi, Krishna Kant Singh, Soumya Nayak, Akash Kumar Bhoi, and Akansha Singh. 2022.
+A distributed identity -based authentication scheme for Internet of Things devices using permissioned blockchain
+system.ExpertSystems 39(022022). DOI:http://dx.doi.org/10.1111/exsy.12941
+[29] Aswani Devi Aguru, Suresh Babu Erukala, and Ilaiah Kavati. 2022. Smart contract based next-generation public key
+infrastructure (PKI) using permissionless blockchain. In Hybrid Intelligent Systems , Ajith Abraham, Patrick Siarry,
+Vincenzo Piuri, Niketa Gandhi, Gabriella Casalino, Oscar Castillo, and Patrick Hung (Eds.). Springer International
+Publishing,Cham,625–635.
+[30] LaizhongCui,ZheXiao,JiahaoWang,FeiChen,YiPan,HuaDai,andJingQin.2021.Improvingvaccinesafetyusing
+blockchain. ACMTrans.InternetTechnol. 21,2,Article38(Jun2021),24pages. DOI:http://dx.doi.org/10.1145/3388446
+[31] Iman Sharafaldin, Arash Habibi Lashkari, Saqib Hakak, and Ali A. Ghorbani. 2019. Developing realistic distributed
+denial of service (DDOS) attack dataset and taxonomy. In International Carnahan Conference on Security Technology
+(ICCST’19) .1–8.
+[32] ChunhuaJu,ZhonghuaShen,FuguangBao,ZhikaiWen,RanXi,ChaoyangYu,andChonghuanXu.2022.Blockchain
+traceability system in complex application scenarios: Image-based interactive traceability structure. Systems10 (06
+2022),78. DOI:http://dx.doi.org/10.3390/systems10030078
+[33] Andrea De Salve, Luca Franceschi, Andrea Lisi, Paolo Mori, and Laura Ricci. 2023. L2DART: A trust management
+system integrating blockchain and off-chain computation. ACM Trans. Internet Technol. 23, 1, Article 14 (feb 2023),
+30pages. DOI:http://dx.doi.org/10.1145/3561386
+[34] Partha Ray, Dinesh Dash, Khaled Salah, and Neeraj Kumar. 2020. Blockchain for IoT-based healthcare: Background,
+consensus, platforms, and use cases. IEEE Systems Journal PP (01 2020), 1–10. DOI:http://dx.doi.org/10.1109/JSYST.
+2020.2963840
+[35] Francisco Charte, Antonio J. Rivera, María J. del Jesus, and Francisco Herrera. 2015. MLSMOTE: Approaching im-
+balanced multilabel learning through synthetic instance generation. Knowledge-Based Systems 89 (2015), 385–397.
+DOI:http://dx.doi.org/10.1016/j.knosys.2015.07.019
+[36] Shudong Yang, Xueying Yu, and Ying Zhou. 2020. LSTM and GRU neural network performance comparison study:
+TakingYelpreview datasetas an example.In 2020 International Workshopon Electronic Communication and Artificial
+Intelligence(IWECAI) .98–101. DOI:http://dx.doi.org/10.1109/IWECAI50956.2020.00027
+[37] Zheng Yan, Li Peng, Wei Feng, and Laurence T. Yang. 2021. Social-chain: Decentralized trust evaluation based on
+blockchaininpervasivesocialnetworking. ACMTrans.InternetTechnol. 21,1,Article17(Jan2021),28pages. DOI:http:
+//dx.doi.org/10.1145/3419102
+[38] WentongWang,NingHu,andXinLiu.2018.BlockCAM:Ablockchain-basedcross-domainauthenticationmodel.In
+2018 IEEE 3rd International Conference on Data Science in Cyberspace (DSC) . 896–901. DOI:http://dx.doi.org/10.1109/
+DSC.2018.00143
+ACMTrans. InternetTechnol., Vol. 24,No.3,Article 15.Publicationdate:July2024.
+
+--- Page 31 ---
+OTI-IoT: A Blockchain-basedOperational Threat Intelligence Framework 15:31
+[39] Mohamed Tahar Hammi, Patrick Bellot, and Ahmed Serhrouchni. 2018. BCTrust: A decentralized authentication
+blockchain-based mechanism. In 2018 IEEE Wireless Communications and Networking Conference (WCNC) .1 – 6 .
+DOI:http://dx.doi.org/10.1109/WCNC.2018.8376948
+[40] Amrutanshu Panigrahi, Ajit Kumar Nayak, and Rourab Paul. 2022. Smart Contract Assisted Blockchain based PKI
+System. (2022).arXiv: cs.CR/2207.09127
+[41] MohsenTooraniandChristianGehrmann.2021.AdecentralizeddynamicPKIbasedonblockchain.In Proceedingsof
+the36thAnnualACMSymposiumonAppliedComputing (SAC’21) .AssociationforComputingMachinery,NewYork,
+NY, 1646–1655. DOI:http://dx.doi.org/10.1145/3412841.3442038
+[42] PrabhatKumar,RandhirKumar,GovindP.Gupta,RakeshTripathi,andGautamSrivastava.2022.P2TIF:Ablockchain
+anddeeplearningframeworkforprivacy-preservedthreatintelligenceinindustrialIoT. IEEETransactionsonIndustrial
+Informatics 18,9(2022),6358–6367. DOI:http://dx.doi.org/10.1109/TII.2022.3142030
+Received 17June 2023; revised25 April 2024; accepted 6May2024
+ACM Trans. InternetTechnol., Vol.24,No. 3,Article 15.Publicationdate:July 2024.
+
